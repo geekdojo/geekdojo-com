@@ -1,0 +1,61 @@
+{{ $lesson := eq .Layout "lesson" }}
+<article class="adoption-guide" id="top">
+  <header class="hero">
+    <div class="wrap">
+      {{ if $lesson }}
+      <p class="eyebrow"><a href="{{ .Parent.RelPermalink }}">Tutorial</a> / Chapter {{ .Weight }} of {{ len .Parent.Sections }}</p>
+      {{ else }}<p class="eyebrow">{{ .Params.kicker }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <p class="lede">{{ .Description }}</p>
+    </div>
+  </header>
+  <div class="wrap guide-grid">
+    {{- $label := cond $lesson "Tutorial chapters" "On this page" }}
+    {{- $links := partial "ai-contents.html" . }}
+    <nav class="guide-nav" aria-label="{{ $label }}">
+      <div class="guide-index">
+        <p class="eyebrow">{{ $label }}</p>
+        {{ $links }}
+      </div>
+      <details class="guide-jump">
+        <summary>{{ $label }}</summary>
+        {{ $links }}
+      </details>
+      {{ if $lesson }}
+        <a class="exercise" href="{{ .Parent.RelPermalink }}#where-are-you-stuck">Find your chapter <span aria-hidden="true">→</span></a>
+      {{ else if eq .Parent.RelPermalink "/developing-with-ai/articles/" }}
+        <a class="exercise" href="{{ .Parent.RelPermalink }}">All field notes <span aria-hidden="true">→</span></a>
+      {{ else }}
+        <a class="exercise" href="/developing-with-ai/adoption/">Explore the tutorial <span aria-hidden="true">→</span></a>
+      {{ end }}
+    </nav>
+    <div class="guide-body">
+      {{ if $lesson }}
+        <dl class="roles">
+          <div><dt>Your role</dt><dd>{{ .Params.human }}</dd></div>
+          <div><dt>AI’s role</dt><dd>{{ .Params.agents }}</dd></div>
+        </dl>
+      {{ end }}
+      <div class="prose">{{ .Content }}</div>
+      <nav class="chapter-turn" aria-label="Continue reading">
+        {{ if $lesson }}
+          {{ if eq .Weight 1 }}<a href="{{ .Parent.RelPermalink }}">← All chapters</a>{{ end }}
+          {{ range .Parent.Sections.ByWeight }}
+            {{ if eq (add .Weight 1) $.Weight }}<a href="{{ .RelPermalink }}">← {{ .Params.short }}</a>{{ end }}
+            {{ if eq .Weight (add $.Weight 1) }}<a href="{{ .RelPermalink }}">Next · {{ .Params.short }} →</a>{{ end }}
+          {{ end }}
+          {{ if eq .Weight (len .Parent.Sections) }}<a href="/developing-with-ai/articles/">Read the field notes →</a>{{ end }}
+        {{ else }}
+          <a href="#top">Back to top ↑</a>
+          {{ if eq .RelPermalink "/developing-with-ai/story/" }}
+            <a href="/developing-with-ai/adoption/">Find your starting point →</a>
+          {{ else if eq .RelPermalink "/developing-with-ai/first-product/" }}
+            <a href="/developing-with-ai/adoption/feature-coordination/">Coordinate a feature →</a>
+          {{ else }}
+            <a href="/developing-with-ai/adoption/">Explore the tutorial →</a>
+          {{ end }}
+        {{ end }}
+      </nav>
+    </div>
+  </div>
+</article>

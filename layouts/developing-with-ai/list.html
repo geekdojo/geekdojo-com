@@ -1,0 +1,100 @@
+{{ define "main" }}
+<section class="hero ai-hero" aria-labelledby="ai-title">
+  <div class="wrap ai-pair">
+    <div>
+      <p class="eyebrow">Developing with AI</p>
+      <h1 id="ai-title">Geekdojo <span class="accent">AI OS</span></h1>
+      <p class="ai-promise">Lead a team of coding agents.</p>
+      <p class="lede">Give Codex and Claude Code a shared brain and a process for building software. Your agents coordinate work across features. You decide which customer problems deserve a team.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="start/">Get started <span aria-hidden="true">→</span></a>
+        <a class="template-link" href="https://github.com/geekdojo/geekdojo-ai-os-template" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="ai-new">New to AI? <a href="adoption/first-prompt/">Try your first prompt</a></p>
+    </div>
+    {{ with resources.Get "developing-with-ai/workflow.svg" | fingerprint }}
+    <img class="workflow" src="{{ .RelPermalink }}" width="620" height="490" alt="One agent builds the change. Automated tests and an independent reviewer check the same code.">
+    {{ end }}
+  </div>
+</section>
+
+<section class="band band-alt ai-story" aria-labelledby="story-title">
+  <div class="wrap ai-pair">
+    <div>
+      <p class="eyebrow">Six months at Geekdojo</p>
+      <h2 id="story-title">In May, I was checking the first lines of code Claude wrote for Rasputin.</h2>
+      <p>Six months later, I was deciding which customer problems deserved several teams of agents working in parallel.</p>
+    </div>
+    <div class="prose">
+      <p>I once opened and named 18 coding sessions by hand to build one feature. Every time an agent finished, I had to figure out who could start next.</p>
+      <p>That’s where the feature manager came from. Today the agents work like a Scrum team. I spend more of my day as the product manager, questioning plans and trying what we’ve built.</p>
+      <a class="exercise" href="story/">Read how my job changed <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="demo-title">
+  <div class="wrap ai-pair">
+    <div class="prose">
+      <p class="eyebrow">Try a product decision</p>
+      <h2 id="demo-title">What should “Share” do?</h2>
+      <p>Imagine a delivery dashboard. Maya tracks late deliveries at North depot. Jo wants to use Maya’s view at South depot.</p>
+      <p>A new coding session starts by reading the project’s decision record. The agent finds a rule that editing your copy must never change a teammate’s view. That still leaves a choice. Should Jo get a separate copy or a link to Maya’s live view?</p>
+      <p>Choose an option to see how it changes the work you’d approve.</p>
+      <a class="exercise" href="adoption/project-context/">Teach a new session the rule <span aria-hidden="true">→</span></a>
+    </div>
+    {{ partial "ai-decision.html" . }}
+  </div>
+</section>
+
+<section class="band band-alt ai-template" id="template" aria-labelledby="template-title">
+  <div class="wrap">
+    <h2 id="template-title">Inside Geekdojo AI OS</h2>
+    <p class="lede">One private repository for your whole team. Each application keeps its own code, tests and releases.</p>
+    <div class="ai-pair ai-halves">
+      <div class="prose">
+        <p class="eyebrow">The brain</p>
+        <h3>What does a new session need to know?</h3>
+        <p>Every agent starts with the same engineering principles and a map of your programs, products and repositories. Each product brief explains who it serves and why earlier decisions matter.</p>
+        <p>Ask a new session why Jo needs a copy. It can trace the answer to a decision the team made weeks ago.</p>
+        <a class="exercise" href="docs/#brain">Explore the brain <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="prose">
+        <p class="eyebrow">The process</p>
+        <h3>What can the agents do next?</h3>
+        <p>The plugin’s skills turn a customer request into a GitHub story, a plan and a reviewed change. A session hook adds a board to Claude Code. Scripts and GitHub workflows check the changes agents propose.</p>
+        <p>While sharing waits for your decision, another agent can fix an unrelated date filter.</p>
+        <a class="exercise" href="docs/#skills">Explore the seven skills <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="ai-os-start">
+      <div>
+        <p><code>os-setup</code> prepares both halves and connects your first GitHub Project.</p>
+        <p class="ai-new">Open source · AGPL-3.0 · Git · GitHub CLI · Python 3.10+ · Codex or Claude Code</p>
+      </div>
+      <a class="btn btn-primary" href="first-product/">Build your first product <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="learn-title">
+  <div class="wrap">
+    <div class="article-heading">
+      <h2 id="learn-title">Start where you are</h2>
+      <a href="adoption/">All chapters <span aria-hidden="true">→</span></a>
+    </div>
+    {{ partial "ai-paths.html" . }}
+  </div>
+</section>
+
+<section class="band band-alt" id="articles" aria-labelledby="articles-title">
+  <div class="wrap">
+    <div class="article-heading">
+      <h2 id="articles-title">Field notes</h2>
+      <a href="articles/">All field notes <span aria-hidden="true">→</span></a>
+    </div>
+    {{ partial "ai-posts.html" . }}
+    <div class="prose ai-related">{{ .Content }} <a href="index.xml">Subscribe to the RSS feed</a></div>
+  </div>
+</section>
+{{ end }}

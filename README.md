@@ -21,4 +21,6 @@ history (pre-2026 commits).
 
 Site content is [CC-BY-SA-4.0](LICENSE).
 
-Human System is the personal health record product at [hsys.me](https://hsys.me/). The company homepage presents both products; each product site owns its licensing, availability and installation details. Product marks in `static/images/products/` come from the respective site repositories.
+Human System is the personal health record product at [hsys.me](https://hsys.me/). [Geekdojo AI OS](https://github.com/geekdojo/geekdojo-ai-os-template) is a standalone team repository for Codex and Claude Code. Its product page, story, six chapters, three-step setup, first product tutorial, reference and field notes live under `content/developing-with-ai/`.
+
+Dated deep dives stay directly under that section and appear in its RSS feed. Use an HTML-only `_index.md` for evergreen pages. Tutorial chapters use the `lesson` layout and sort by weight. Keep their order aligned with the problem statements on the tutorial index. After building, run `python3 scripts/check-canonical-and-rasputin-links.py` to check routes, fragments and the sitemap.

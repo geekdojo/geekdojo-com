@@ -13,7 +13,7 @@ title = "geekdojo"
 disableKinds = ["home", "taxonomy", "term"]
 
 [params]
-  description = "Independent software, built to put you in control. Home of Rasputin and Human System."
+  description = "Independent software, built to put you in control. Home of Rasputin, Human System and Geekdojo AI OS."
 
 [markup]
   [markup.goldmark]

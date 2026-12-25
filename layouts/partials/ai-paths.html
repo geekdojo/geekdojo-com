@@ -1,0 +1,13 @@
+<nav class="ai-paths" aria-label="Choose a tutorial starting point">
+  {{- range slice
+    (dict "title" "Brand new to AI?" "action" "Try your first prompt" "url" "first-prompt/" "icon" "M3 5h26v19H15l-7 5v-5H3z M9 11l4 4-4 4 M17 19h6")
+    (dict "title" "Already developing with AI?" "action" "Start here" "url" "#where-are-you-stuck" "icon" "M10 8l-8 8 8 8 M22 8l8 8-8 8 M19 4l-6 24")
+    (dict "title" "Leading a product?" "action" "Follow the decisions" "url" "#product-decisions" "icon" "M12 3h8v7h-8z M3 22h9v7H3z M20 22h9v7h-9z M16 10v6 M7.5 22v-6h17v6")
+  }}
+    <a href="/developing-with-ai/adoption/{{ .url }}">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{ .icon }}"/></svg>
+      <strong>{{ .title }}</strong>
+      <span>{{ .action }} <span aria-hidden="true">→</span></span>
+    </a>
+  {{- end }}
+</nav>

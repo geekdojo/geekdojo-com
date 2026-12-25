@@ -1,0 +1,10 @@
+<ol class="stage-list">
+  {{- range .Parent.Sections.ByWeight }}
+  <li>
+    <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>
+      <span class="stage-number" aria-hidden="true">{{ printf "%02d" .Weight }}</span>
+      {{ .Params.short }}
+    </a>
+  </li>
+  {{- end }}
+</ol>
