@@ -1,29 +1,37 @@
 // Keep the prompt readable and selectable without JavaScript or clipboard access.
+let clearCopyFeedback;
 for (const button of document.querySelectorAll(".ai-start [data-copy]")) {
   const source = document.getElementById(button.dataset.copy);
   const status = button.closest("li").querySelector(".copy-result");
   const label = button.textContent;
-  let reset;
   button.hidden = false;
   button.addEventListener("click", async () => {
-    clearTimeout(reset);
+    // Only the latest click may update either button or the text selection.
+    clearCopyFeedback?.();
+    const reset = () => {
+      button.textContent = label;
+      status.textContent = "";
+      status.classList.remove("copy-success");
+    };
+    clearCopyFeedback = reset;
     try {
       await navigator.clipboard.writeText(source.textContent);
+      if (clearCopyFeedback !== reset) return;
       button.textContent = "Copied";
       status.textContent = "Copied to clipboard.";
       status.classList.add("copy-success");
     } catch {
+      if (clearCopyFeedback !== reset) return;
+      const selection = window.getSelection();
+      if (!selection) {
+        status.textContent = "Select the text and use your device’s Copy command.";
+        return;
+      }
       const range = document.createRange();
       range.selectNodeContents(source);
-      const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.classList.remove("copy-success");
       status.textContent = "Text selected. Use your device’s Copy command.";
     }
-    reset = setTimeout(() => {
-      button.textContent = label;
-      status.textContent = "";
-    }, 3500);
   });
 }

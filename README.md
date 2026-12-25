@@ -24,3 +24,5 @@ Site content is [CC-BY-SA-4.0](LICENSE).
 Human System is the personal health record product at [hsys.me](https://hsys.me/). [Geekdojo AI OS](https://github.com/geekdojo/geekdojo-ai-os-template) is a standalone team repository for Codex and Claude Code. Its product page, story, six chapters, three-step setup, first product tutorial, reference and field notes live under `content/developing-with-ai/`.
 
 Dated deep dives stay directly under that section and appear in its RSS feed. Use an HTML-only `_index.md` for evergreen pages. Tutorial chapters use the `lesson` layout and sort by weight. Keep their order aligned with the problem statements on the tutorial index. After building, run `python3 scripts/check-canonical-and-rasputin-links.py` to check routes, fragments and the sitemap.
+
+Run `python3 scripts/test-links.py` after the build to exercise broken routes and fragments in a disposable copy. Run `node --test scripts/copy.test.cjs` with Node.js 22 or newer to check clipboard success, denial and retries. In a browser, copy the setup prompt, block clipboard access and try again. The prompt should be selected and the button should return to “Copy prompt”.
