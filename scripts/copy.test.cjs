@@ -32,6 +32,12 @@ function setup(writeText, canSelect = true) {
   return { login: buttons[0], prompt: buttons[1], selection, sources };
 }
 
+test("copy feedback cannot conflict with another script on the page", () => {
+  const page = vm.createContext({ document: { querySelectorAll: () => [] }, navigator: {}, window: {} });
+  vm.runInContext(script, page);
+  vm.runInContext("const clearCopyFeedback = () => {};", page);
+});
+
 test("a denied retry selects the exact prompt and removes the earlier success", async () => {
   const writes = [];
   const { prompt, selection, sources } = setup(async text => {
