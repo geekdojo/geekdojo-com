@@ -1,0 +1,10 @@
+{{- $root := "/developing-with-ai/" }}
+{{- $links := slice (slice "" "AI OS") (slice "story/" "Our story") (slice "adoption/" "Tutorial") (slice "docs/" "Docs") (slice "articles/" "Field notes") (slice "start/" "Get started") }}
+<nav class="ai-nav" aria-label="Geekdojo AI OS">
+  <div class="wrap">
+    {{- range $links }}
+      {{- $path := printf "%s%s" $root (index . 0) }}
+      <a href="{{ $path }}"{{ if eq $.RelPermalink $path }} aria-current="page"{{ else if and (ne $path $root) (or (hasPrefix $.RelPermalink $path) (and (eq (index . 0) "adoption/") (eq $.RelPermalink "/developing-with-ai/first-product/")) (and $.IsPage (eq (index . 0) "articles/"))) }} aria-current="location"{{ end }}>{{ index . 1 }}</a>
+    {{- end }}
+  </div>
+</nav>

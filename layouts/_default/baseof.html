@@ -15,10 +15,16 @@
 <link rel="me" href="https://hachyderm.io/@hoodoo5x5">
 <link rel="alternate" type="application/rss+xml" title="Developing with AI — geekdojo" href="https://geekdojo.com/developing-with-ai/index.xml">
 <link rel="stylesheet" href="/styles.css?v=852a99c712fa">
+{{- if eq .Section "developing-with-ai" }}
+{{- with resources.Get "developing-with-ai/section.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
+{{- end }}
 <script data-goatcounter="https://geekdojo.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+{{ if eq .Section "developing-with-ai" }}<a class="ai-skip" href="#main">Skip to content</a>{{ end }}
 <header class="site-head">
   <nav class="wrap">
     <a class="brand" href="/">
@@ -33,7 +39,8 @@
     </div>
   </nav>
 </header>
-<main>
+{{ if eq .Section "developing-with-ai" }}{{ partial "ai-nav.html" . }}{{ end }}
+<main id="main">
 {{ block "main" . }}{{ end }}
 </main>
 <footer class="site-foot">

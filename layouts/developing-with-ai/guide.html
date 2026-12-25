@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{ if ne (len .Sections) (len .Params.problems) }}
+  {{ errorf "%s needs one entry problem per tutorial chapter" .Path }}
+{{ end }}
+<header class="hero ai-guide">
+  <div class="wrap">
+    <p class="eyebrow">Geekdojo AI OS tutorial</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+    {{ partial "ai-paths.html" . }}
+  </div>
+</header>
+<section class="band" aria-labelledby="where-are-you-stuck">
+  <div class="wrap">
+    <h2 id="where-are-you-stuck">Where are you stuck?</h2>
+    <p class="lede">Pick the first problem you recognize. Work through the fictional delivery dashboard without writing code, or try each exercise on your own project.</p>
+    <ol class="stage-list chapter-list">
+      {{- range $i, $chapter := .Sections.ByWeight }}
+        {{ if ne (add $i 1) .Weight }}{{ errorf "Expected chapter %d at %s" (add $i 1) .Path }}{{ end }}
+        <li><a href="{{ .RelPermalink }}">
+          <span class="stage-number">{{ printf "%02d" .Weight }}</span>
+          <span>{{ .Params.short }}</span>
+          <span>{{ index $.Params.problems $i }}</span>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+        </a></li>
+      {{- end }}
+    </ol>
+    <a class="exercise" href="../first-product/">Ready to try the tools? Build your first product <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="band band-alt" aria-labelledby="product-decisions">
+  <div class="wrap ai-pair">
+    <div>
+      <p class="eyebrow">For product leads</p>
+      <h2 id="product-decisions">Would you approve the plan?</h2>
+      <p class="lede">Jo wants a copy of a colleague’s delivery dashboard. Saving it would overwrite Jo’s own view with the same name. An agent proposes disabling Save when names match.</p>
+    </div>
+    <div class="prose">
+      <p>Will Jo be able to finish the job? Start with the proposed fix in chapter 3. You’ll decide what’s missing, examine the test results and decide which parts of the feature can go ahead.</p>
+      <p>Need the background? Read the <a href="first-prompt/">original request</a> and <a href="project-context/">why the team chose copies</a>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="issue-workflow/#review-the-proposed-plan">Review the plan <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

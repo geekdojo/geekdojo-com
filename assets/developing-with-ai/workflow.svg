@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 490" width="620" height="490" fill="none">
+  <title>A builder sends a change to tests and a separate reviewer</title>
+  <defs>
+    <pattern id="grid" width="64" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 0 64 34M0 34 64 0" stroke="#35383d" stroke-width=".8"/>
+      <circle cx="32" cy="17" r="1.25" fill="#45484f"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop stop-color="white"/>
+      <stop offset=".72" stop-color="white" stop-opacity=".67"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="ground">
+      <ellipse cx="310" cy="255" rx="345" ry="264" fill="url(#fade)"/>
+    </mask>
+    <linearGradient id="shell" x2=".25" y2="1">
+      <stop stop-color="#ff8958"/>
+      <stop offset=".58" stop-color="#fa4616"/>
+      <stop offset="1" stop-color="#d02b06"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".1" y2="1">
+      <stop stop-color="#f14813"/>
+      <stop offset=".8" stop-color="#9c1d00"/>
+      <stop offset="1" stop-color="#671603"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".3" y2="1">
+      <stop stop-color="#4b505a"/>
+      <stop offset=".24" stop-color="#31343c"/>
+      <stop offset="1" stop-color="#15171e"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".6" y2="1">
+      <stop stop-color="#565d69"/>
+      <stop offset=".5" stop-color="#363c47"/>
+      <stop offset="1" stop-color="#222730"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".6" y2="1">
+      <stop stop-color="#25282e"/>
+      <stop offset=".68" stop-color="#0c0d11"/>
+      <stop offset="1" stop-color="#171315"/>
+    </linearGradient>
+    <pattern id="lines" width="5" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H5" stroke="#ffffff" stroke-opacity=".065"/>
+    </pattern>
+    <pattern id="vent" width="7" height="40" patternUnits="userSpaceOnUse">
+      <rect x="1" width="3.3" height="32" fill="#481403" rx="1"/>
+      <path d="M4.7 0V32" stroke="#ff7845"/>
+    </pattern>
+    <pattern id="keys" width="17" height="16" patternUnits="userSpaceOnUse">
+      <rect x="1" y="3" width="15" height="13" fill="#090b10" rx="1.5"/>
+      <rect x="1" y="1" width="14" height="11" fill="#414650" stroke="#6c7480" rx="1.5"/>
+    </pattern>
+    <g id="socket" stroke-linejoin="round">
+      <path d="M-99 12 0-42 99 12V23L0 76-99 23Z" fill="#101116" stroke="#42464d" stroke-width="2"/>
+      <path d="M-98 12 0 64 98 12" stroke="#ff4e1b" stroke-width="4"/>
+      <path d="M-94-2 0-52 94-2V10L0 60-94 10Z" fill="#191c23" stroke="#080a0c" stroke-width="3"/>
+      <path d="M-94-2 0-52 94-2 0 48Z" fill="#121419" stroke="#575e6c" stroke-width="1.4"/>
+      <path d="M-80-14 0-57 80-14V0L0 43-80 0Z" fill="#252932" stroke="#070a10" stroke-width="2"/>
+      <path d="M0 28V42L80 0V-14Z" fill="#14171e"/>
+      <path d="M-80-14 0-57 80-14 0 29Z" fill="url(#lid)" stroke="#747b89" stroke-width="1.6"/>
+      <path d="M-69-14 0-51 69-14 0 23Z" stroke="#808795" stroke-opacity=".4"/>
+      <path d="M-65 1-54 7M-50 9-39 15" stroke="#9297a4" stroke-width="2.5"/>
+      <path d="M51 7 68-2" stroke="#fa4616" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- The two parallel traces carry the same revision. -->
+  <path fill="url(#grid)" mask="url(#ground)" d="M0 0H620V490H0Z"/>
+  <g stroke="#474c58" stroke-width="1.4">
+    <path d="M242 80 330 33 383 61M279 84 330 57 392 90 431 69M20 203 90 166M31 228 101 190"/>
+    <path d="M314 248 427 188M313 260 392 218 430 238 516 192M345 326 418 365M261 380 345 425 394 399 452 430"/>
+    <path d="M225 409 338 469M370 264 431 296 517 250 571 279M511 223 592 180M538 352 592 323"/>
+  </g>
+  <g stroke="#fa4616" stroke-width="2.4">
+    <path d="M255 212 446 111M300 291 373 330 407 312 504 364"/>
+    <path d="M300 304 373 343 407 325 504 377" stroke-opacity=".5"/>
+    <path d="M282 211 381 159 406 172" stroke-opacity=".5"/>
+    <path d="M322 355 377 384 401 371" stroke-dasharray="4 6"/>
+  </g>
+  <g fill="#ff7542">
+    <circle cx="366" cy="153.3" r="4"/><circle cx="407" cy="312" r="4"/>
+    <circle cx="373" cy="343" r="3"/><circle cx="401" cy="371" r="3"/>
+  </g>
+  <g fill="#0b0c0e" stroke="#606570" stroke-width="2">
+    <circle cx="383" cy="61" r="3.5"/><circle cx="431" cy="69" r="3.5"/>
+    <circle cx="370" cy="264" r="3.5"/><circle cx="571" cy="279" r="3.5"/>
+    <circle cx="592" cy="180" r="3.5"/><circle cx="345" cy="425" r="3.5"/>
+    <circle cx="20" cy="203" r="3.5"/><circle cx="592" cy="323" r="3.5"/>
+  </g>
+
+  <!-- Builder workstation. -->
+  <path d="M6 330 176 240 348 331 177 423Z" fill="#050609" opacity=".85"/>
+  <path d="M70 259 319 275V318L218 372 70 292Z" fill="#191b23" stroke="#07080c" stroke-width="3"/>
+  <path d="M70 280 218 360 319 306" stroke="#fa4616" stroke-width="3"/>
+  <path d="M53 124 163 66Q171 62 179 66L339 151 226 211Z" fill="url(#shell)" stroke="#ff8b61" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M225 211 339 151V291Q339 298 331 302L227 357Z" fill="url(#side)" stroke="#ff5724" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M66 118 238 209 238 351M75 114 247 205V346" stroke="#491202" stroke-opacity=".7" stroke-width="2.5"/>
+  <path d="M148 86 172 73 292 137 268 150Z" fill="#da390c"/>
+  <path d="M155 85 274 148M165 80 284 143M175 75 294 138" stroke="#691a09" stroke-width="3"/>
+  <g transform="matrix(1 -.53 0 1 248 204)">
+    <path d="M8 18H81V118H8Z" stroke="#7c2009"/>
+    <path d="M14 40H77V72H14Z" fill="url(#vent)"/>
+    <path d="M15 97H47M15 103H35" stroke="#ff8253" stroke-width="3"/>
+    <circle cx="71" cy="101" r="4" fill="#521706"/>
+  </g>
+  <g transform="matrix(1 .53 0 1 48 120)">
+    <rect x="1" y="1" width="180" height="143" rx="9" fill="url(#shell)" stroke="#ff8b5c" stroke-width="2"/>
+    <rect x="9" y="9" width="164" height="125" rx="5" fill="url(#face)" stroke="#6a210e" stroke-width="2"/>
+    <rect x="18" y="17" width="146" height="94" rx="10" fill="#060709" stroke="#5c616d" stroke-width="1.4"/>
+    <rect x="24" y="23" width="134" height="82" rx="7" fill="url(#glass)" stroke="#262830"/>
+    <rect x="24" y="23" width="134" height="82" rx="7" fill="url(#lines)"/>
+    <path d="M43 41 59 56 43 71M68 72H91" stroke="#ff622e" stroke-width="8"/>
+    <path d="M42 89H92M98 89H121" stroke="#727982" stroke-width="3"/>
+    <path d="M23 122H63" stroke="#08090d" stroke-width="5"/>
+    <path d="M132 122H143" stroke="#ff622e" stroke-width="4"/>
+    <circle cx="155" cy="122" r="4" fill="#101114" stroke="#626773"/>
+  </g>
+  <path d="M7 315 59 288 221 374V384L169 412 7 326Z" fill="#191b22" stroke="#060709" stroke-width="2.5"/>
+  <path d="M7 315 59 288 221 374 169 402Z" fill="#292d35" stroke="#636978" stroke-width="1.6"/>
+  <g transform="matrix(1 .53 -1 .53 59 292)">
+    <path d="M0 0H153V32H0ZM0 32H34V44H0ZM119 32H153V44H119Z" fill="url(#keys)"/>
+    <rect x="36" y="34" width="80" height="10" rx="1.5" fill="#555a66" stroke="#848b95"/>
+    <rect x="137" y="17" width="15" height="11" rx="1" fill="#fa4616" stroke="#ff8658"/>
+  </g>
+  <!-- Two independent checks. -->
+  <use href="#socket" x="480" y="134"/>
+  <path d="M445 117 477 135 515 103" stroke="#151921" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M445 113 477 131 515 99" stroke="#f7f8fa" stroke-width="11" stroke-linejoin="round"/>
+  <use href="#socket" x="487" y="345"/>
+  <g fill="#1b1d26" stroke-width="9">
+    <path d="M492 345 519 359" stroke="#12151c"/>
+    <ellipse cx="474" cy="335" rx="27" ry="15" stroke="#12151c"/>
+    <path d="M492 340 519 354" stroke="#f7f8fa"/>
+    <ellipse cx="474" cy="330" rx="27" ry="15" stroke="#f7f8fa"/>
+  </g>
+
+  <g stroke="#9298a5" stroke-width="1.4">
+    <path d="M38 62H77L107 92M529 61V78L513 97M524 392 548 416V435H526"/>
+  </g>
+  <g fill="#ff622e">
+    <circle cx="107" cy="92" r="4"/><circle cx="513" cy="97" r="4"/><circle cx="524" cy="392" r="4"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="19" font-weight="600" letter-spacing="2" fill="#d7dae0">
+    <text x="37" y="49">BUILD</text><text x="489" y="47">TESTS</text><text x="422" y="442">REVIEW</text>
+  </g>
+</svg>

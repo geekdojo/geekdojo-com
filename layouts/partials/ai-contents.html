@@ -1,0 +1,13 @@
+{{- if eq .Layout "lesson" }}
+  {{ partial "adoption-stages.html" . }}
+{{- else }}
+  <ul class="stage-list on-page">
+    {{- range .Fragments.Headings }}
+      {{- range .Headings }}
+        {{- if eq .Level 2 }}
+          <li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  </ul>
+{{- end }}
