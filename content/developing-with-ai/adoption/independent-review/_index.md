@@ -6,7 +6,7 @@ layout: lesson
 weight: 4
 outputs: [HTML]
 human: "You decide which failures put customers at risk and whether the change can proceed."
-agents: "A fresh reviewer challenges the change and a verifier tries to reproduce the results in a clean copy."
+agents: "A fresh reviewer challenges the change and reruns its tests in a clean copy. Risky work gets a separate verifier too."
 ---
 
 The report says every check passed. Can you name a mistake that would make one fail? At Geekdojo, we tried a tool that introduced deliberate faults to see if our tests caught them. It reported success after looking in the wrong directory and trying zero faults.
@@ -50,7 +50,7 @@ Hold the change. Geekdojo AI OS ties review to both the proposed commit (the *he
 
 Use the [review and verification instructions](/developing-with-ai/docs/#verification) on a small change in a [configured project](/developing-with-ai/start/). In a disposable copy with synthetic data and no production access, reintroduce a known fault. Record the exact failing assertion. Restore the fix and rerun it.
 
-Give a fresh agent who didn’t write the change a clean checkout for a full review. A separate verifier should run the cases independently when available. Keep the reviewed revisions and results in the private record. Resolve open findings and missing checks before proceeding to human review and merge.
+Give a fresh agent who didn’t write the change a clean checkout for a full review. For risky work, such as sign-in, payments or deleting data, have a separate verifier run the cases too. Keep the reviewed revisions and results in the private record. Resolve blocking findings and missing checks before proceeding to human review and merge.
 
 ## Leave a decision for the next person
 

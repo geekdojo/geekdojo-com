@@ -18,7 +18,7 @@ Maya starts her shift at North depot. Delivery N42 is 12 minutes late. N17 is 35
 
 Already chose Dispatch during setup? [Create the application](#repositories).
 
-If you’re [setting up Geekdojo AI OS](/developing-with-ai/start/), use the brief below when your assistant asks about your first product. If you already have another product, open your team’s AI OS folder and select {{< ai-skill "os-setup" >}}. Ask it to add Dispatch alongside your existing products and keep the current records and boards intact.
+If you’re [setting up Geekdojo AI OS](/developing-with-ai/start/), use the brief below when your assistant asks about your first product. If you already have another product, open a session in your team’s AI OS folder, say that you’re adding a product and paste the brief.
 
 > I own a product called Dispatch in the Delivery Operations program. Use `dispatch` as its short name. Maya needs to find the most overdue delivery at her depot. Use invented data. Maya works at North. Even if South’s S03 is an hour late, keep it off her list so she never calls the wrong driver.
 >
@@ -48,13 +48,13 @@ cd team-ai-os
 
 </details>
 
-In your AI OS session, select {{< ai-skill "os-setup" >}} and ask it to finish the Dispatch brief.
+In your AI OS session, ask for the Dispatch brief to be finished. You don’t need a skill for this.
 
-> Verify the GitHub address and default branch of the separate Dispatch checkout at ../dispatch. Register it as the application for Dispatch. Keep issues here in the AI OS repository. The app has only a README. Its first story will add a GitHub Actions job called Dispatch CLI tests. Show me the proposed updates before editing.
+> Verify the GitHub address and default branch of the separate Dispatch checkout at ../dispatch. Register it as the application for Dispatch. Keep issues here in the AI OS repository. The app has only a README. Its first story will add a GitHub Actions job called Dispatch CLI tests. Tell me what you changed.
 
 ### Check the board and the brain {#board}
 
-Check that **Issues** is enabled in your AI OS repository and that you can file there. The GitHub Project shows those issues on a board. Check the proposed link from the Dispatch brief to **Dispatch backlog**. Approve the local updates, then run these commands in the AI OS folder.
+Check that **Issues** is enabled in your AI OS repository and that you can file there. The GitHub Project shows those issues on a board. Check the link from the Dispatch brief to **Dispatch backlog**. Then run these commands in the AI OS folder.
 
 ```sh
 python3 .ai-os/verify.py --brain
@@ -63,7 +63,7 @@ python3 .ai-os/boards.py dispatch
 
 An empty board is fine. If the board is missing, [check Project access](/developing-with-ai/docs/#board). <span class="for-claude">In Claude Code, you can also open it with <code>/ai-os-board dispatch</code>.</span>
 
-Review the changes. Authorize a push of the AI OS branch and then a pull request. Once the [AI OS checks](/developing-with-ai/docs/#project-setup) and review pass, merge the update. Switch back to the default branch and run `git pull --ff-only`.
+The assistant pushes the brain straight to the default branch, so there’s no pull request to approve. Check that the [AI OS checks](/developing-with-ai/docs/#project-setup) passed on that commit. Read the brief yourself and ask for anything that’s wrong to be fixed.
 
 ### Try a fresh session {#decision}
 
@@ -115,7 +115,7 @@ Open a fresh AI OS session. Select {{< ai-skill "dev-issue" >}} and replace the 
 
 > Work on [paste the story URL]. Read the brain and confirm which application should change. Use the separate Dispatch checkout at ../dispatch. Show me the plan and numbered tests. Wait for my approval before implementing.
 
-The builder should check the Dispatch repository and prepare a branch and a **worktree**, a separate folder for the proposed change. Grant access to that application folder if needed.
+First the skill assigns the story to you and moves it to In progress, so nobody else starts it. The builder should check the Dispatch repository and prepare a branch and a **worktree**, a separate folder for the proposed change. Grant access to that application folder if needed.
 
 Read the plan. A test that counts two deliveries could pass with N42 first. Ask for the exact IDs and order, the other depot, completed deliveries, ties and an empty result. Check where the code will go and how the new GitHub Actions job will run the tests.
 
@@ -140,6 +140,6 @@ Now run `python3 late.py South`. Only S03 should appear. Then try `python3 late.
 
 Run `python3 -m unittest discover -s tests -v` in the same worktree. Check that every case ran. Review the change, approve the application push and pull request separately, and look for a green **Dispatch CLI tests** run on the exact commit the reviewer checked. If GitHub Actions is unavailable, stop at the local demonstration.
 
-Once the checks and review pass, you decide whether to merge. Try the merged command before accepting the result and closing the issue.
+Once the checks and review pass, you decide whether to merge. Tell the same session when you have. It moves the story to Built, and to Validated once it has shown the command working. To try the merged command yourself, run `git pull` in the `dispatch` folder next to your AI OS folder, not in the worktree. Then tell the session whether you accept the result and want the issue closed.
 
 Maya can now make her first call. What if she wants to share her list with another dispatcher? [Try the next product decision](/developing-with-ai/adoption/project-context/) or [see how to coordinate a whole feature](/developing-with-ai/adoption/feature-coordination/).

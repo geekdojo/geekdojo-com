@@ -44,9 +44,9 @@ You can now approve Plan 2 with that recovery step. When the builder reports bac
 
 ## Optional practice for builders
 
-Try [your first product](/developing-with-ai/first-product/) or use `create-story` to draft a small request with invented test data. After you approve the issue and check its destination, give its URL to `dev-issue`. Ask a separate session to challenge the plan when available. The builder waits for **your explicit approval of that version** before editing. A change in risk or scope comes back to you.
+Try [your first product](/developing-with-ai/first-product/) or use `create-story` to draft a small request with invented test data. After you approve the issue and check its destination, give its URL to `dev-issue`. It assigns the issue to you and moves it to In progress. The plan says how much review the change needs. The builder waits for **your explicit approval of that version** before editing. A change in risk or scope comes back to you.
 
-After approval, follow the failing case through the fix and project tests. Independent review is part of this same skill. If your tool can’t start a fresh session, carry the [review brief](/developing-with-ai/docs/#verification) to one and keep review pending until it reports. Review the changes yourself before deciding whether to merge.
+After approval, follow the failing case through the fix and project tests. Independent review is part of this same skill. It stops after three rounds and brings you whatever still blocks. If your tool can’t start a fresh session, carry the [review brief](/developing-with-ai/docs/#verification) to one and keep review pending until it reports. Review the changes yourself before deciding whether to merge.
 
 ## Repeat it on another issue
 

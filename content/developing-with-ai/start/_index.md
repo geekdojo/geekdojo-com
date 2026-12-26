@@ -4,4 +4,5 @@ description: "Start with a GitHub account and a coding assistant. One prompt get
 layout: start
 outputs: [HTML]
 prompt: "Set up Geekdojo AI OS for me following the instructions at https://github.com/geekdojo/geekdojo-ai-os-template"
+join: "Welcome me to our team's Geekdojo AI OS at [ADDRESS]"
 ---

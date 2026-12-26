@@ -13,9 +13,9 @@
       <li id="github">
         <h2><span aria-hidden="true">01</span> Set up GitHub</h2>
         <div>
-          <p><a href="https://github.com/signup" rel="noopener noreferrer" target="_blank">Create a GitHub account</a> if you need one. <a href="https://cli.github.com/" rel="noopener noreferrer" target="_blank">Install the GitHub CLI</a>, then run this command in your terminal and sign in to <strong>GitHub.com</strong>.</p>
+          <p><a href="https://github.com/signup" rel="noopener noreferrer" target="_blank">Create a GitHub account</a> if you need one. <a href="https://cli.github.com/" rel="noopener noreferrer" target="_blank">Install the GitHub CLI</a>, then run this command in your terminal and sign in to <strong>GitHub.com</strong>. The last part lets your assistant use your board.</p>
           <div class="setup-copy">
-            <code id="login-command">gh auth login</code>
+            <code id="login-command">gh auth login -s project</code>
             <button type="button" hidden aria-label="Copy login command" data-copy="login-command">Copy</button>
           </div>
           <p class="copy-result" role="status"></p>
@@ -41,6 +41,14 @@
             <summary>What will the assistant set up?</summary>
             <p>It checks for Git, Python 3.10 or newer and GitHub access. It asks before creating a private GitHub repository or installing the Geekdojo AI OS plugin. Your application code stays in its own repository.</p>
             <p>The assistant uses your answers to record your product decisions and engineering principles in <a href="../docs/#brain">the brain</a>. It sets up the development process, connects your first <a href="../docs/#board">GitHub Project</a> with your approval and shows you which checks passed. You may need to open a new session to load the plugin.</p>
+          </details>
+          <details id="join">
+            <summary>Does your team already have one?</summary>
+            <p>Join it instead of creating another. Ask your team’s owner for write access to its AI OS repository, GitHub Project and applications, and for the repository’s address. Paste this with that address in place of [ADDRESS]. Never use an address from anyone else, because joining installs a plugin that runs on your computer.</p>
+            <div class="setup-copy">
+              <code>{{ .Params.join }}</code>
+            </div>
+            <p>Your assistant connects your computer, introduces the product and shows which stories are free. It creates nothing on GitHub.</p>
           </details>
         </div>
       </li>

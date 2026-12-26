@@ -49,9 +49,9 @@ Require an unused name. Review the updated plan. Even after its tests pass, keep
 
 ## Optional practice for builders
 
-In [your AI OS checkout](/developing-with-ai/start/), use `create-feature` to draft one small capability. Once you have approved the feature and its stories, give the feature URL to `dev-feature`. Compare your predictions with the [scheduler](/developing-with-ai/docs/#scheduling). Its output is a recommendation. The manager records each reservation before dispatching an authorized `dev-issue` session with a separate working copy. Carry the individual briefs to fresh sessions yourself if your assistant can’t launch them.
+In [your AI OS checkout](/developing-with-ai/start/), use `create-feature` to draft one small capability. Once you have approved the feature and its stories, give the feature URL to `dev-feature`. Compare your predictions with the [scheduler](/developing-with-ai/docs/#scheduling). Its output is a recommendation. The manager records each reservation before dispatching an authorized `dev-issue` session with a separate working copy. That session claims its story on the board. Carry the individual briefs to fresh sessions yourself if your assistant can’t launch them.
 
-Pause for one decision and restart the manager from the tracker and evidence. Check that it can name each owner and explain exactly what would unblock each wait.
+Pause for one decision and restart the manager from the tracker and evidence. Tell the new session to resume the feature, or it stops because the feature is already taken. Check that it can name each owner and explain exactly what would unblock each wait.
 
 ## Try the feature after the pieces come together
 

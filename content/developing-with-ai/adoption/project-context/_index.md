@@ -37,7 +37,7 @@ If you’re working on paper, keep this record with the project notes. In Geekdo
 
 ## Optional practice for builders
 
-Follow [Get started](/developing-with-ai/start/) and ask `os-setup` to map a product to its own application repository. Review the product brief, the team’s engineering principles and how a change will be tested before approving edits. Use the [project brain reference](/developing-with-ai/docs/#brain) to record one decision. If you reversed a choice, keep the earlier explanation and link the records both ways.
+Follow [Get started](/developing-with-ai/start/). Then ask a session in your AI OS folder to map a product to its own application repository. Read the product brief, the team’s engineering principles and how a change will be tested. Ask for anything that’s wrong to be fixed. Use the [project brain reference](/developing-with-ai/docs/#brain) to record one decision. If you reversed a choice, keep the earlier explanation and link the records both ways.
 
 ## Close the chat and try again
 
