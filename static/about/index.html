@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://geekdojo.com/images/workshop.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="me" href="https://hachyderm.io/@hoodoo5x5">
-<link rel="stylesheet" href="/styles.css?v=852a99c712fa">
+<link rel="stylesheet" href="/styles.css?v=ee35ec869e30">
 <script data-goatcounter="https://geekdojo.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -75,27 +75,22 @@
 <section class="band">
   <div class="wrap prose">
     <h2>The workshop</h2>
-    <p>Rasputin is developed against real hardware on that bench: a 24-node
-    Raspberry Pi bench cluster, a stack of Intel N100 boxes, the x86 firewall reference
-    hardware, and the 3D printer that keeps producing brackets for all of it. Every Rasputin
-    release boots here before it's published — flash, boot, dashboard, apps — because "works
-    in the first hour" is a claim you can only make by doing it, repeatedly, on the gear
-    people actually own.</p>
+    <p>I develop and test Rasputin on real hardware in my workshop. I also run a 24-node
+    Raspberry Pi cluster in production, where I depend on the same software I ship to
+    customers.</p>
   </div>
 </section>
 
 <section class="band band-alt">
   <div class="wrap prose">
     <h2>How I build — including the AI part</h2>
-    <p>I build with AI agents, and I don't hide it. One person ships a cluster OS, a control
-    plane, and a firewall image at this pace by pairing a lot of experience with a lot of
-    automation — and by keeping the human accountable for every line that lands.</p>
-    <p>For Rasputin, I approve the plans, review outside contributions and decide when to
-    release. An agent can merge its own routine change after a separate agent reviews it
-    and all the checks pass on that same commit.
-    <a href="/developing-with-ai/story/#when-to-keep-human-review">Here’s how I decided which reviews to hand off.</a></p>
-    <p>Releases are signed and checksummed. Every image is flashed and booted on the bench
-    before it ships. When something is wrong I write it up in public, including the time
+    <p><a href="/developing-with-ai/story/#when-to-keep-human-review">The way I build software</a>
+    became the foundation of Geekdojo AI OS. Today, most of my work on Rasputin operates at
+    <a class="ai-level" href="/developing-with-ai/?autonomy=delegate#autonomy"><span class="ai-dots" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span><span class="visually-hidden">Level 4 of 5, </span><b>Delegate</b></a>.
+    I approve the plans and decide what ships. My agents write the code, test it and review
+    each other’s work.</p>
+    <p><a href="/developing-with-ai/?autonomy=delegate#autonomy">Explore the five levels of autonomy <span aria-hidden="true">→</span></a></p>
+    <p>Releases are signed and checksummed. When something is wrong I write it up in public, including the time
     <a href="https://rasputin.geekdojo.com/devlog/001-your-keys-not-mine/" target="_blank" rel="noopener noreferrer">my own SSH key was
     baked into every published image</a>, found, disclosed, and fixed within a day.</p>
     <p>If AI-assisted engineering makes you skeptical, good — it should be judged by its
@@ -126,7 +121,7 @@
 </main>
 <footer class="site-foot">
   <div class="wrap foot-fine">
-    <p class="muted">© 2026 geekdojo. Site content
+    <p class="muted">© 2026 Geekdojo LLC. Site content
     <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA-4.0</a>;
     software licensing and availability are described on each product site.</p>
   </div>

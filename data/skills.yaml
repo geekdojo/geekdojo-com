@@ -1,0 +1,164 @@
+- name: Setup & updates
+  icon: M4 5h16v14H4z M7 9l3 3-3 3 M13 15h4
+  skills:
+    - name: os-setup
+      purpose: "Set up the brain, process and board."
+      href: "setup/#os-setup"
+      needs: "A new team copy, its owner and GitHub access. Use the setup prompt for the first installation."
+      result: "A shared brain, working rules and a product board connection or a record of what remains pending."
+      related: [welcome, co-strategy]
+    - name: welcome
+      purpose: "Join a team and find your first issue."
+      href: "setup/#welcome"
+      needs: "The address of your existing team repository. Use the join prompt if you have no plugin yet."
+      result: "A connection to the team, a product briefing and the next available stories."
+      related: [os-view, dev-issue]
+    - name: os-update
+      purpose: "Preview and install an AI OS release."
+      href: "updates/#updates"
+      needs: "The intended team checkout. Only the owner can authorize a preview or installation."
+      result: "A release check, then a preview and installation only as separately approved."
+      related: [os-view, os-drift-audit]
+- name: Shared brain
+  icon: M12 6L8 4H2v14h6l4 2 4-2h6V4h-6z M12 6v14 M6 9h2 M16 9h2
+  skills:
+    - name: os-view
+      purpose: "Browse product decisions and principles."
+      href: "brain/#view-the-brain"
+      needs: "Access to the team’s AI OS folder. Specify a topic, file or decision."
+      result: "A Markdown page or a searchable local DocFX site."
+      related: [os-drift-audit]
+    - name: os-drift-audit
+      purpose: "Check the brain against the product."
+      href: "brain/#drift"
+      needs: "A product or topic and access to the records and sources to compare."
+      result: "A report of discrepancies. Only eligible factual corrections can be applied when repairs are enabled."
+      related: [os-view]
+- name: Company
+  icon: M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z M8 6h.01 M12 6h.01 M16 6h.01 M8 10h.01 M12 10h.01 M16 10h.01 M8 14h.01 M12 14h.01 M16 14h.01 M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3
+  notice: |
+    Lucide Building (lucide-react 1.47.0)
+    ISC License
+
+    Copyright (c) 2026 Lucide Icons and Contributors
+
+    Permission to use, copy, modify, and/or distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  skills:
+    - name: co-strategy
+      purpose: "Define customers, goals and priorities."
+      href: "strategy/#co-strategy"
+      needs: "The customers you want to serve and the priorities you need to weigh."
+      result: "A strategy draft for the owner to approve before it enters the brain."
+      related: [co-branding, create-epic]
+    - name: co-branding
+      purpose: "Set company and product brand guidelines."
+      href: "branding/#co-branding"
+      needs: "A company or product and any approved brand references."
+      result: "Guidelines for the selected scope and links to the approved sources."
+      related: [co-design-system, content-write]
+    - name: co-design-system
+      purpose: "Check designs against approved examples."
+      href: "branding/#co-design-system"
+      needs: "The owner, intended use and available design references."
+      result: "A comparison with approved examples that identifies differences and gaps in the evidence."
+      related: [co-branding, content-review]
+- name: Content
+  icon: M4 3H20V21H4Z M8 7H16 M12 7V14 M9 14H15 M8 17H16
+  skills:
+    - name: content-plan
+      purpose: "Outline a page or a series of lessons."
+      href: "content/#content-plan"
+      needs: "A reader, a goal and any existing material or constraints."
+      result: "A brief, outline or sequence of lessons, with open questions called out."
+      related: [content-write, co-strategy]
+    - name: content-write
+      purpose: "Draft or revise content for your audience."
+      href: "content/#content-write"
+      needs: "A writing request, audience, format and sources. Specify a file only for an authorized edit."
+      result: "A draft or the requested revision, with unresolved claims flagged for review."
+      related: [content-plan, content-review]
+    - name: content-review
+      purpose: "Review clarity, accuracy and flow."
+      href: "content/#content-review"
+      needs: "The exact draft or collection, its intended audience and supporting sources."
+      result: "Prioritized editorial and factual findings from an independent reader. The draft stays unchanged."
+      related: [content-plan, content-write]
+- name: Planning
+  icon: M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3
+  skills:
+    - name: create-story
+      purpose: "Define one change and how to test it."
+      href: "planning/#create-story"
+      needs: "A user outcome, a product and the intended repositories and branches."
+      result: "One reviewable story. After approval, a GitHub issue URL and the status of its board placement and links."
+      related: [dev-issue, create-feature]
+    - name: create-bug
+      purpose: "Describe a defect and how to reproduce it."
+      href: "planning/#create-bug"
+      needs: "The affected product, observed behavior and available reproduction evidence."
+      result: "A proposed defect report and regression check, then an issue URL if filed."
+      related: [dev-issue, create-story]
+    - name: create-feature
+      purpose: "Group stories and map dependencies."
+      href: "planning/#create-feature"
+      needs: "One useful capability and the product it belongs to."
+      result: "A feature proposal with child work, blockers and a combined check. Each issue needs approval to file."
+      related: [create-story, dev-feature]
+    - name: create-epic
+      purpose: "Break a customer goal into features."
+      href: "planning/#create-epic"
+      needs: "A customer goal that needs several features and a way to measure success."
+      result: "An epic proposal, an ordered feature breakdown and dependencies to confirm."
+      related: [create-feature, dev-epic]
+- name: Development
+  icon: M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16
+  skills:
+    - name: dev-issue
+      purpose: "Build and test a story or bug fix."
+      href: "development/#dev-issue"
+      needs: "A filed story or bug and its intended code repositories. Use the full issue URL when in doubt."
+      result: "A plan and, where permitted, a tested change with a review record and outstanding decisions."
+      related: [create-story, dev-issue-close]
+    - name: dev-feature
+      purpose: "Coordinate agents across related issues."
+      href: "development/#dev-feature"
+      needs: "A filed feature with linked stories, dependencies and a combined acceptance check."
+      result: "Coordinated issue sessions and a report on how the integrated feature behaves."
+      related: [dev-issue, dev-feature-close]
+    - name: dev-epic
+      purpose: "Manage features and shared decisions."
+      href: "development/#dev-epic"
+      needs: "An approved epic with linked features, child work and dependencies."
+      result: "Coordinated feature work, shared decisions and checks against the customer goal."
+      related: [dev-feature, dev-epic-close]
+- name: Closeout
+  icon: M4 4h13 M4 4v16h16V10 M8 11l4 4L22 5
+  skills:
+    - name: dev-issue-close
+      purpose: "Verify one issue and clean up."
+      href: "closing/#dev-issue-close"
+      needs: "A story or bug reference. Closeout requires the owner’s request."
+      result: "Verification of the issue and its working copies, with eligible cleanup or proposed steps."
+      related: [dev-issue, dev-feature-close]
+    - name: dev-feature-close
+      purpose: "Verify the stories work together."
+      href: "closing/#dev-feature-close"
+      needs: "A feature reference and an explicit closeout request from the owner."
+      result: "One report for the feature and its issues. Cleanup waits for all checks in scope."
+      related: [dev-feature, dev-issue-close]
+    - name: dev-epic-close
+      purpose: "Check the outcome across features."
+      href: "closing/#dev-epic-close"
+      needs: "An epic reference and an explicit closeout request from the owner."
+      result: "One report across all features and stories, including any checks to repeat before cleanup."
+      related: [dev-epic, dev-feature-close]

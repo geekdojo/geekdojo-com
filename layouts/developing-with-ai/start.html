@@ -4,7 +4,7 @@
     <div class="wrap">
       <p class="eyebrow">Get started</p>
       <h1>{{ .Title }}</h1>
-      <p class="lede">The first thing you’ll build with your AI assistant is your own development environment.</p>
+      <p class="lede">You’ll need Git, Python 3.10 or newer and access to Claude Code or Codex. Your assistant will check your setup before it creates anything.</p>
     </div>
   </header>
   <div class="wrap">
@@ -29,33 +29,73 @@
         </div>
       </li>
       <li id="setup">
-        <h2><span aria-hidden="true">03</span> Paste this in chat</h2>
+        <h2><span aria-hidden="true">03</span> Paste one prompt</h2>
         <div>
+          <p>Setting up for the first time? Use this prompt. Already have a team repository? <a href="#join">Jump to the join prompt</a>.</p>
           <div class="setup-copy setup-prompt">
             <p id="setup-prompt">{{ .Params.prompt }}</p>
             <button class="btn btn-primary" type="button" hidden data-copy="setup-prompt">Copy prompt</button>
           </div>
           <p class="copy-result" role="status"></p>
-          <p>Your assistant will ask what you’re building. Bring your own idea or try <a href="../first-product/#setup">the Dispatch example</a>.</p>
+          <p>Your assistant will ask what you’re building and where agents should wait for you. Bring your own idea or try <a href="../first-product/#setup">Dispatch in a separate practice copy</a>.</p>
           <details>
             <summary>What will the assistant set up?</summary>
-            <p>It checks for Git, Python 3.10 or newer and GitHub access. It asks before creating a private GitHub repository or installing the Geekdojo AI OS plugin. Your application code stays in its own repository.</p>
-            <p>The assistant uses your answers to record your product decisions and engineering principles in <a href="../docs/#brain">the brain</a>. It sets up the development process, connects your first <a href="../docs/#board">GitHub Project</a> with your approval and shows you which checks passed. You may need to open a new session to load the plugin.</p>
+            <p>It checks for Git, Python 3.10 or newer and GitHub access. It asks before creating a private GitHub repository or installing the Geekdojo AI OS plugin. Product code and tests stay in the repositories you choose for them.</p>
+            <p>The assistant drafts your product brief and engineering principles. Open <code>index.md</code> in your team’s AI OS folder to <a href="../docs/brain/#files">review both in the brain</a>. You choose which suggestions to adopt. The assistant removes unused examples before setup finishes. You can start with no decisions.</p>
+            <p>It connects the product’s <a href="../docs/projects/">GitHub Project</a> with your approval. It suggests your GitHub account as the first <a href="../docs/administration/#administrators">administrator</a> and asks if you want to add anyone else. You may need to open a new session to load the plugin.</p>
+            <p>Choose where to keep <a href="../docs/review/#development-records">plans, reviews and test results</a>. You can use your existing private storage or approve a separate private repository.</p>
           </details>
-          <details id="join">
-            <summary>Does your team already have one?</summary>
-            <p>Join it instead of creating another. Ask your team’s owner for write access to its AI OS repository, GitHub Project and applications, and for the repository’s address. Paste this with that address in place of [ADDRESS]. Never use an address from anyone else, because joining installs a plugin that runs on your computer.</p>
+          <details>
+            <summary>Can I work with more than one team?</summary>
+            <p>Yes. Use a separate AI OS folder for each client or division. When you <a href="../docs/multiple-teams/">connect a second team</a>, you can keep the first team’s session open. Your assistant uses the connected team’s brain and skills. Each product has its own board.</p>
+          </details>
+          <details>
+            <summary>Can I use my own branding?</summary>
+            <p>Choose company branding, product branding, both or skip for now. You can point to an existing guide or start with one decision, like which logo belongs on a printed sheet. Use <a href="../docs/branding/#co-branding"><code>co-branding</code></a> to add or revise it later.</p>
+          </details>
+          <details>
+            <summary>How would you like to view your brain?</summary>
+            <p>During setup, your assistant offers two ways to read the same pages.</p>
+            <p><strong>Markdown</strong> opens your files in GitHub or your editor. It’s the default and needs no extra software.</p>
+            <p><strong>Local website with DocFX</strong> gives you search and navigation in your browser. It runs on your computer and needs the .NET SDK and DocFX. Your assistant asks before installing anything.</p>
+            <p>Ask <a href="../docs/brain/#view-the-brain"><code>os-view</code></a> for a product brief or decision in either view. You can switch at any time.</p>
+          </details>
+          <details>
+            <summary>Where should the agents stop for you?</summary>
+            <p>Choose how much to delegate and how many agents can work on stories at once. Setup suggests <strong>Deliver</strong>. Each preset comes with a default limit.</p>
+            {{ partial "ai-presets.html" . }}
+            <p>Automatic uses the sessions your tools can run and the work that’s ready. You can <a href="../docs/autonomy/#concurrency">set your own limit</a> and still keep the same review steps.</p>
+            <p><a href="../#autonomy">Try all five settings on the same request</a>.</p>
+          </details>
+          <details>
+            <summary>Can agents keep the brain accurate?</summary>
+            <p>Yes. A separate <a href="../docs/brain/#drift">brain audit</a> can report discrepancies or push independently verified factual corrections straight to the brain’s default branch. You decide whether to enable repairs. Agents bring conflicting decisions back to you in either mode.</p>
+          </details>
+          <details>
+            <summary>How do I get updates?</summary>
+            <p>A weekly workflow assigns new release notices to your team’s administrators. The owner chooses when to upgrade with <a href="../docs/updates/#updates"><code>os-update</code></a>. After the team upgrades, your assistant checks whether your local plugin needs a refresh.</p>
+          </details>
+          <section id="join" aria-labelledby="join-title">
+            <h3 id="join-title">Join your team</h3>
+            <p>On a new computer, start with <a href="#github">GitHub</a> and <a href="#plugin">your coding assistant</a>. Ask your team’s owner for the AI OS repository address and write access to that repository, the GitHub Project and the applications you’ll work on.</p>
+            <p>Replace <code>[ADDRESS]</code> with the address from the owner. Joining installs a plugin that runs on your computer, so check the address before pasting the prompt into Claude Code or Codex.</p>
             <div class="setup-copy">
-              <code>{{ .Params.join }}</code>
+              <code id="join-prompt">{{ .Params.join }}</code>
+              <button type="button" hidden data-copy="join-prompt" aria-label="Copy team prompt">Copy</button>
             </div>
-            <p>Your assistant connects your computer, introduces the product and shows which stories are free. It creates nothing on GitHub.</p>
-          </details>
+            <p class="copy-result" role="status"></p>
+            <p>Your assistant introduces the product and shows which stories are free. Joining leaves the team’s settings and product boards unchanged. Once you’ve chosen a story, open a new session in the team’s AI OS folder and give its link to <a href="../docs/development/#dev-issue"><code>dev-issue</code></a>.</p>
+          </section>
         </div>
       </li>
     </ol>
     <div class="setup-next">
       <p class="eyebrow">After setup</p>
-      <a href="../first-product/">Build your first product with Geekdojo AI OS <span aria-hidden="true">→</span></a>
+      <div>
+        <a href="../docs/planning/#create-story">Create your first story <span aria-hidden="true">→</span></a>
+        <p>One GitHub Project tracks work across your product’s repositories. <a href="../docs/setup/#project-setup">Check the issue settings</a> before filing. Ask <code>create-story</code> for a change. Before you approve it, check <a href="../docs/workflow/#where-work-lives">where the issue will live</a>, which product board will track it and which repositories will change.</p>
+        <p>Give the approved issue URL to <code>dev-issue</code>. Have it confirm the targets and when it will pause. New to GitHub? <a href="../first-product/">Walk through a first story</a>.</p>
+      </div>
     </div>
   </div>
 </article>

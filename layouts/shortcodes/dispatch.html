@@ -1,0 +1,13 @@
+{{- $south := eq (.Get 0) "south" -}}
+{{- $rows := slice (slice "N42" "North" 12) (slice "N17" "North" 35) -}}
+{{- if $south }}{{ $rows = slice (index $rows 0) (index $rows 1) (slice "S03" "South" 60) }}{{ end -}}
+<figure class="delivery-list">
+  <figcaption><b>Dispatch</b> <span>Maya’s morning shift</span></figcaption>
+  <table>
+    <thead><tr><th scope="col">Delivery</th>{{ if $south }}<th scope="col">Depot</th>{{ end }}<th scope="col">Minutes late</th></tr></thead>
+    <tbody>{{ range $rows }}
+      <tr><th scope="row">{{ index . 0 }}</th>{{ if $south }}<td>{{ index . 1 }}</td>{{ end }}
+        <td><div><span aria-hidden="true"><i style="width:{{ div (mul (index . 2) 100) 60 }}%"></i></span>{{ index . 2 }}</div></td></tr>
+    {{ end }}</tbody>
+  </table>
+</figure>

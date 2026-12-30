@@ -1,0 +1,117 @@
+/* Lessons share the reading rail and the product's navigation. */
+.course-lesson .hero { padding-block: clamp(1.75rem,4vw,3.25rem); }
+.course-lesson .lede { max-width: 62ch; margin-top: 1rem; }
+.course-lesson .guide-grid { padding-top: clamp(1rem,4vw,2.75rem); }
+.course-lesson .guide-nav .stage-list a { grid-template-columns: 2.55em 1fr; }
+.course-lesson .guide-nav .stage-list [aria-current] { background: linear-gradient(90deg,var(--ai-tint),transparent); }
+.course-lesson pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.course-lesson .guide-grid h2 { margin-block: 2.1rem .9rem; font-size: clamp(1.25rem,3vw,1.6rem); }
+.course-lesson summary { cursor: pointer; padding-block: .78rem; line-height: 1.5; font-weight: 600; }
+.course-lesson summary::marker { color: var(--accent); }
+.course-lesson summary:hover { color: var(--ai-hover); }
+.course-lesson :is(summary,button,a):focus-visible { outline: 2px solid var(--ai-hover); outline-offset: 3px; }
+.course-lesson .chapter-turn a { padding-block: .5rem; }
+.course-lesson .chapter-turn { margin-top: 1.4rem; padding-top: 1rem; }
+.takeaway { margin-top: 2rem; padding: 1.1rem 1.25rem; border-top: 2px solid var(--accent); background: var(--panel); }
+.takeaway .eyebrow { margin-bottom: .45rem; }
+.takeaway p:last-child { margin-top: .55rem; color: #b9bdc6; }
+.takeaway code { font: .92em var(--mono); }
+
+/* A small, labelled dataset stays readable with the graph switched off. */
+.delivery-list { margin: 1.5rem 0; border: 1px solid var(--line); }
+.delivery-list figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem; padding: .6rem 1rem; background: var(--panel); color: #b9bdc6; font-size: .92em; }
+.delivery-list figcaption b, .lesson-prompt > div > span { font: 600 .78rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .1em; }
+.delivery-list table { margin: 0; }
+.delivery-list :is(td,th) { border: 0; background: none; border-top: 1px solid var(--line); padding: .6rem 1rem; vertical-align: middle; }
+.delivery-list th { letter-spacing: 0; font-size: .87rem; }
+.delivery-list tbody th { color: var(--text); }
+.delivery-list thead th:last-child { text-align: right; }
+.delivery-list td:last-child { width: 55%; }
+.delivery-list td div { display: grid; grid-template-columns: 1fr 2.25em; align-items: center; font: 600 .95rem var(--mono); text-align: right; }
+.delivery-list td span { background: var(--line); }
+.delivery-list td i { display: block; height: .46rem; background: var(--accent); }
+
+.lesson-choice, .lesson-answer, .lesson-prompt { margin: 1.35rem 0; min-width: 0; }
+.lesson-prompt { background: var(--ai-tint); border-left: 3px solid var(--accent); padding: 1rem 1.15rem; }
+.lesson-prompt > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .65rem; }
+.lesson-prompt p { color: var(--text); white-space: pre-line; }
+.lesson-prompt button { padding: .6rem .85rem; border: 1px solid var(--accent-dim); color: var(--ai-hover); background: var(--bg); font: 600 .85rem var(--mono); min-height: 2.6rem; cursor: pointer; }
+.lesson-prompt button:hover { color: var(--bg); background: var(--ai-hover); }
+.lesson-prompt .copy-result:not(:empty) { display: block; font-size: .92rem; color: var(--ai-hover); margin-top: .5rem; }
+.lesson-choice { padding: 0; border: none; }
+.lesson-choice legend { font-weight: 650; margin-bottom: .25rem; }
+.lesson-answer, .lesson-choice details { background: var(--panel); border: 1px solid var(--line); padding-inline: 1rem; }
+.lesson-choice details { margin-top: .55rem; }
+.lesson-answer summary { color: var(--accent); }
+.course-lesson .prose details[open] { border-color: var(--accent-dim); padding-bottom: 1rem; }
+.course-lesson .prose details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: .9rem; }
+.course-lesson .prose details > :last-child { margin-bottom: 0; }
+.course-lesson .prose details > p:not(:last-child) { margin-bottom: .8rem; }
+.course-lesson .prose details pre { background: var(--bg); }
+@media (max-width: 600px) {
+  .course-lesson .guide-nav .stage-list { grid-template-columns: 1fr; }
+  .course-lesson .guide-grid { row-gap: 1.25rem; }
+  .course-lesson .lede { font-size: 1.04rem; }
+  .delivery-list :is(td,th,figcaption) { padding: .55rem; }
+  .delivery-list thead th { font-size: .76rem; }
+  .delivery-list td:last-child { width: auto; }
+  .course-lesson .prose table:not(.delivery-list table) { display: block; overflow-x: auto; }
+  .course-lesson .chapter-turn { flex-direction: column-reverse; gap: .25rem; }
+  .course-lesson .chapter-turn a:last-child { margin: 0; }
+}
+
+/* Two comparisons of the same output. Keep the simulation usable with no script. */
+.order-demo { min-width: 0; padding: 1rem; border: 1px solid var(--line); margin-block: 1.5rem; }
+.order-demo legend { font: 600 .8rem var(--mono); letter-spacing: .07em; color: var(--accent); padding-inline: .5rem; }
+.order-demo label { display: inline-block; padding: .55rem .8rem .55rem .2rem; cursor: pointer; }
+.order-demo input:checked + label { color: var(--ai-hover); }
+.order-demo [aria-live] > div { display: grid; grid-template-columns: minmax(5rem,1fr) minmax(0,2fr); align-items: center; gap: 1rem; margin-top: .75rem; }
+.order-demo #right-order:checked ~ div .reversed, .order-demo #wrong-order:checked ~ div .original { display: none; }
+.order-demo pre { margin: 0; font-size: 1rem; }
+.order-demo dl > div { display: flex; gap: .35rem; justify-content: space-between; flex-wrap: wrap; padding-block: .4rem; border-bottom: 1px solid var(--line); }
+.order-demo dd { color: var(--ai-hover); font: 600 .92rem/1.75 var(--mono); }
+.order-demo .reversed dl > div:last-child dd { color: #ffb89e; }
+.approval-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-block: 1.5rem; }
+.approval-pair > div { border-top: 1px solid var(--line); padding-top: .95rem; }
+.approval-pair dd { margin-top: .45rem; line-height: 1.55; color: #b9bdc6; }
+@media (max-width: 530px) {
+  .order-demo [aria-live] > div, .approval-pair { grid-template-columns: 1fr; }
+  .order-demo label { width: calc(100% - 2rem); }
+}
+
+/* The course index keeps a direct link into every unit. */
+.syllabus { padding-block: clamp(2.25rem,5vw,4rem); }
+.course-units { list-style: none; margin-block: 2rem 1.5rem; border-top: 1px solid var(--line); }
+.course-units > li { position: relative; padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
+.unit-heading { display: grid; grid-template-columns: 6.7rem 1fr; padding-right: 10rem; align-items: baseline; }
+.unit-heading .eyebrow { margin: 0; }
+.unit-heading h3 { font-size: clamp(1.12rem,2vw,1.35rem); line-height: 1.35; margin-bottom: .3rem; letter-spacing: -.015em; }
+.unit-heading a { text-decoration: none; }
+.unit-heading a span { color: var(--accent); font-weight: 500; margin-left: .15rem; }
+.unit-heading h3 + p, .course-units details p { color: #b9bdc6; }
+.course-units summary { position: absolute; right: 0; top: 1.2rem; padding: .6rem .9rem; font: 500 .87rem/1.5 var(--mono); border: 1px solid var(--line); background: var(--panel); }
+.course-units summary:hover, .course-units details[open] summary { color: var(--ai-hover); border-color: var(--accent-dim); }
+.course-units details[open] { padding: 1rem 0 0 6.7rem; }
+.course-units .stage-list { margin-top: 1rem; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 1.5rem; }
+.course-units .stage-list li { border-top: 1px solid var(--line); border-bottom: none; }
+.course-units .stage-list a { grid-template-columns: 2.45rem 1fr; font-size: .95rem; padding-block: .8rem; }
+@media (max-width: 980px) {
+  .course-units .stage-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .unit-heading { padding: 0; display: block; }
+  .unit-heading .eyebrow { padding: .6rem 0 1.2rem; }
+  .course-units > li { padding-block: 1rem 1.35rem; }
+  .course-units summary { top: .95rem; }
+  .course-units details[open] { padding-left: 0; }
+  .course-units .stage-list { grid-template-columns: 1fr; }
+}
+
+.moved-lesson:not(:target) { display: none; }
+.course-lesson .guide-body .lesson-choice details { margin-block: .6rem 0; }
+.course-lesson .guide-body .lesson-choice details:not([open]) { padding-block: .15rem; }
+.course-lesson .guide-body .lesson-answer { margin-block: 1.25rem; }
+@media (max-width: 450px) {
+  .ai-guide .eyebrow span { display: block; margin-top: .3rem; }
+  .ai-guide .eyebrow span i { display: none; }
+}

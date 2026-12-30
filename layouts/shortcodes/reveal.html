@@ -1,0 +1,4 @@
+<details class="lesson-answer">
+<summary>{{ .Get 0 | default "Check your work" }}</summary>
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</details>

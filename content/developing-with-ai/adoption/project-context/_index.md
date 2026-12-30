@@ -1,50 +1,38 @@
 ---
-title: "Give a new session the reason behind a decision"
-short: "Project context"
-description: "Save one product decision where a new agent can find it. Then open a fresh conversation and see which question comes back."
+title: "What should the next chat remember?"
+description: "Separate the part of Maya’s request you can reuse tomorrow from the facts you’ll need to replace."
 layout: lesson
+unit: "Giving AI a memory"
+outcome: "Give a fresh session enough context to explain a product decision and how to check it."
+short: "Meet the brain"
 weight: 2
 outputs: [HTML]
-human: "You settle the open question and decide when to revisit earlier choices."
-agents: "A new agent traces a requirement to its source and flags what the record leaves open."
+takeaway: "Keep the rule and the reason where the next session can find them. Supply fresh delivery data each morning."
+bridge: "Where could you put those notes so a new assistant knows which ones to read?"
 ---
 
-You explain on Monday why a teammate’s edits must never change your dashboard. On Tuesday a different coding agent proposes letting the entire team edit one saved view. Where could it have found Monday’s decision?
+Maya dispatches drivers at North. South has its own dispatcher. She needs the late deliveries for her depot, longest delay first, one code per line. Here’s the morning list from [the end of Unit 1](/developing-with-ai/adoption/first-prompt/fresh-chat/).
 
-In May, Geekdojo began collecting design notes for Rasputin, its homelab cluster project. Those documents became the model for the **project brain** in Geekdojo AI OS. A short index points agents to the files that explain your decisions.
+{{< dispatch "south" >}}
 
-## Sort out two conflicting notes
+Today, N17 comes first. If you give tomorrow’s assistant this whole conversation, it could still tell Maya to call about N17 long after that driver has arrived.
 
-In this fictional project, Maya’s dashboard shows late deliveries for North depot. Jo wants to use the same settings at South. Imagine a new session has found these records.
+## What would you keep?
 
-- An early design note says everyone on a shift edits the same view. It’s marked *superseded* and links to a later decision.
-- The adopted decision says each dispatcher controls their own settings. A colleague once changed the depot during a shift and the dispatcher lost sight of deliveries they were still tracking. Revisit this for a team display if dispatchers ever need to follow a common queue.
-- A week-old meeting note says sharing is almost done. The current issue in the team’s tracker says it’s waiting for a product decision.
+Imagine you have a blank sheet titled **Dispatch**. You’ll hand it to whoever helps Maya tomorrow. Write down one instruction they can use before the new list arrives.
 
-Would you let the agent build a read-only link?
+{{< choose "Which sentence belongs on that sheet?" "Maya should call about N17 first." "That worked this morning. Tomorrow another driver could be further behind, or N17 could be on time." "Start with the longest delay at Maya’s depot." "Yes. The rule survives a change of drivers, codes or delays. You can work out the first call once you have tomorrow’s numbers." >}}
 
-Both a live link and an independent copy could protect Maya. Look for an answer that cites the adopted decision and asks whether Jo needs to save different settings. The tracker tells you that choice is still open.
+## Give the rule a home
 
-## Record the answer once
+The **brain** in Geekdojo AI OS is a set of linked notes that you and your coding assistants can read together. A new session can look up who uses Dispatch, which choices you made and how to check the work. You can open those same notes and correct them.
 
-Jo needs to save South and reopen it on the next shift. Write that down where the next agent will look.
+Write a second sentence explaining why Maya skips South. Keep both sentences for your practice brain. A piece of paper is enough for this whole unit.
 
-> **Decision 0003 · Adopted by the product owner, 8 June**
->
-> Copy the filters and sort order into a view Jo owns. A read-only link would leave Jo rebuilding the view for South. Each person sees current deliveries they have permission to see. After Jo saves South, reopen both views and check that Maya still sees North. Revisit live links if supervisors need to follow someone else’s changes.
+{{< reveal "Compare your notes" >}}
+“Maya needs the longest delay at North first. South has its own dispatcher, so a South delivery could send Maya to the wrong driver.”
 
-If you’re working on paper, keep this record with the project notes. In Geekdojo AI OS, link it from the team repository’s `.ai-os/knowledge/index.md`, the product brief and the related issue. The index can point to an existing design document. Keep the current owner and what’s blocked in one tracker. Check the running application to find out what customers can do today. Adopting a decision doesn’t implement it.
+Keep this morning’s numbers separately. They’ll make a useful example for testing the rule.
+{{< /reveal >}}
 
-## Optional practice for builders
-
-Follow [Get started](/developing-with-ai/start/). Then ask a session in your AI OS folder to map a product to its own application repository. Read the product brief, the team’s engineering principles and how a change will be tested. Ask for anything that’s wrong to be fixed. Use the [project brain reference](/developing-with-ai/docs/#brain) to record one decision. If you reversed a choice, keep the earlier explanation and link the records both ways.
-
-## Close the chat and try again
-
-On paper, cover the rest of this page and answer the question below using only Decision 0003. In a blank chat, paste the decision first. With AI OS installed, start a fresh session in the team’s AI OS checkout and let the agent find the record itself.
-
-> Someone wants to share a saved view. Which decision applies? Point me to the source and explain what still needs my input. Stop before making changes.
-
-The agent should recover the reason for a copy. Try adding one wrinkle. Jo already has a view with the same name. Nothing in the record authorizes replacing it.
-
-Once the agent finds the right decision and asks about that gap, listen for the next thing you keep repeating. If it’s how to plan and test every change, try [handing over a whole issue](/developing-with-ai/adoption/issue-workflow/).
+<p class="moved-lesson" id="record-the-answer-once"><a href="/developing-with-ai/adoption/project-context/decision/#record-the-answer-once">Record the decision in Lesson 2.4</a>.</p>

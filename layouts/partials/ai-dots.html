@@ -1,0 +1,3 @@
+{{- $level := int . -}}
+{{- $preset := index hugo.Data.autonomy (sub $level 1) -}}
+<span class="ai-level"><span class="ai-dots" aria-hidden="true">{{ range seq 5 }}<i{{ if le . $level }} class="lit"{{ end }}></i>{{ end }}</span><span class="visually-hidden">Level {{ $level }} of 5, </span><b>{{ $preset.name }}</b></span>

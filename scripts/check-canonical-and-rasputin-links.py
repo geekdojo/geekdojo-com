@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import json
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
 PUBLIC = Path("public")
+SITE = "https://geekdojo.com/"
 
 SECTION_PATHS = (
     "",
@@ -34,13 +36,10 @@ SECTION_PATHS = (
     "company-of-one/",
     "ai-wrote-the-fix/",
 )
-CANONICAL_PAGES = {
-    "index.html": "https://geekdojo.com/",
-    "about/index.html": "https://geekdojo.com/about/",
-    **{
-        f"developing-with-ai/{path}index.html": f"https://geekdojo.com/developing-with-ai/{path}"
-        for path in SECTION_PATHS
-    },
+REQUIRED_PAGES = {
+    "index.html",
+    "about/index.html",
+    *(f"developing-with-ai/{path}index.html" for path in SECTION_PATHS),
 }
 
 RASPUTIN_URLS = (
@@ -58,11 +57,19 @@ LINK_PAGES = (
     "developing-with-ai/ai-wrote-the-fix/index.html",
 )
 
+
+def canonical_url(rel: str) -> str:
+    if Path(rel).name == "index.html":
+        rel = rel.removesuffix("index.html")
+    return SITE + quote(rel)
+
+
 class Page(HTMLParser):
     def __init__(self, path: Path):
         super().__init__()
         self.canonicals: list[str] = []
         self.links: set[str] = set()
+        self.assets: set[str] = set()
         self.ids: set[str] = set()
         self.feed(path.read_text())
         self.close()
@@ -75,16 +82,21 @@ class Page(HTMLParser):
             self.ids.add(values["id"])
         if tag == "a" and values.get("href"):
             self.links.add(values["href"])
+        elif values.get("href"):
+            self.assets.add(values["href"])
+        if values.get("src"):
+            self.assets.add(values["src"])
 
 
 def check_internal_links(pages: dict[str, Page], errors: list[str]) -> None:
     for rel, page in pages.items():
-        for link in sorted(page.links):
-            target = urlsplit(urljoin(CANONICAL_PAGES[rel], link))
+        base = canonical_url(rel)
+        for link in sorted(page.links | page.assets):
+            target = urlsplit(urljoin(base, link))
             if target.hostname not in ("geekdojo.com", "www.geekdojo.com"):
                 continue
             dest = unquote(target.path).lstrip("/")
-            if target.path.endswith("/"):
+            if not target.path or target.path.endswith("/"):
                 dest += "index.html"
             if not (PUBLIC / dest).is_file():
                 errors.append(f"{rel}: missing link target {link}")
@@ -109,12 +121,16 @@ def main() -> int:
                     f"{cfg_path}: expected trailingSlash=always, got {cfg.get('trailingSlash')!r}"
                 )
 
+    # Keep required routes even when a build omits them. Scan the entire output,
+    # including nested docs and pages that no other page links to.
+    generated = {path.relative_to(PUBLIC).as_posix() for path in PUBLIC.rglob("*.html")}
     pages = {}
-    for rel, expected in CANONICAL_PAGES.items():
+    for rel in sorted(REQUIRED_PAGES | generated):
         path = PUBLIC / rel
         if not path.is_file():
             errors.append(f"missing built page {path}")
             continue
+        expected = canonical_url(rel)
         pages[rel] = Page(path)
         if pages[rel].canonicals != [expected]:
             errors.append(f"{path}: canonical {pages[rel].canonicals!r}, expected {expected!r}")
@@ -125,11 +141,16 @@ def main() -> int:
     if not sitemap.is_file():
         errors.append(f"missing {sitemap}")
     else:
-        text = sitemap.read_text()
-        for expected in CANONICAL_PAGES.values():
-            loc = f"<loc>{expected}</loc>"
-            if loc not in text:
-                errors.append(f"{sitemap}: missing {loc}")
+        try:
+            root = ET.parse(sitemap).getroot()
+        except ET.ParseError as exc:
+            errors.append(f"{sitemap}: invalid XML: {exc}")
+        else:
+            locations = {loc.text for loc in root.findall("{*}url/{*}loc")}
+            for rel in pages:
+                expected = canonical_url(rel)
+                if expected not in locations:
+                    errors.append(f"{sitemap}: missing <loc>{expected}</loc>")
 
     for rel in LINK_PAGES:
         if rel in pages:
@@ -143,7 +164,7 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
     print(
-        f"ok: trailingSlash=always, {len(CANONICAL_PAGES)} canonicals, "
+        f"ok: trailingSlash=always, {len(pages)} canonicals, "
         f"{len(LINK_PAGES)} pages each link {len(RASPUTIN_URLS)} Rasputin URLs"
     )
     return 0

@@ -1,9 +1,9 @@
 // Keep the prompt readable and selectable without JavaScript or clipboard access.
 ((document, navigator, window) => {
   let clearCopyFeedback;
-  for (const button of document.querySelectorAll(".ai-start [data-copy]")) {
+  for (const button of document.querySelectorAll(".ai-start [data-copy], .lesson-prompt [data-copy]")) {
     const source = document.getElementById(button.dataset.copy);
-    const status = button.closest("li").querySelector(".copy-result");
+    const status = button.closest("section, li, .lesson-prompt").querySelector(".copy-result");
     const label = button.textContent;
     button.hidden = false;
     button.addEventListener("click", async () => {

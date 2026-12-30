@@ -1,0 +1,11 @@
+{{- /* The original six chapter URLs double as the first lesson in each unit. */ -}}
+{{- $pages := slice -}}
+{{- range $i, $unit := .Sections.ByWeight -}}
+  {{- if ne $unit.Weight (add $i 1) }}{{ errorf "Expected unit %d at %s" (add $i 1) .Path }}{{ end -}}
+  {{- $pages = $pages | append $unit -}}
+  {{- range $n, $lesson := $unit.Sections.ByWeight -}}
+    {{- if ne $lesson.Weight (add $n 2) }}{{ errorf "Expected lesson %d at %s" (add $n 2) .Path }}{{ end -}}
+    {{- $pages = $pages | append $lesson -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

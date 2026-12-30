@@ -2,6 +2,7 @@
 title: "How we built Geekdojo AI OS"
 description: "In six months I went from checking the first code Claude wrote for Rasputin to choosing which customer problems my team of AI agents should tackle next."
 layout: reading
+sponsorNote: "I’m sharing Geekdojo AI OS for free. If it saves you time, a sponsorship helps me cover the cost of testing new workflows in Claude Code and Codex."
 outputs: [HTML]
 kicker: "Our story · May–December 2026"
 ---
@@ -40,21 +41,21 @@ By September I knew what I wanted from the skill we now call [`dev-issue`](/deve
 
 ## Our test tool reported success without trying a single fault
 
-In July we tried mutation testing. The tool deliberately breaks small pieces of code to see if the tests catch the damage. The first run came back green. The tool had looked in the wrong directory and hadn’t tried a single fault. Once we fixed the paths, we saw a test catch the fault we’d introduced.
+In July we tried mutation testing. The tool deliberately breaks small pieces of code to see if the tests catch the damage. The first run came back green. The file paths the tool expected didn’t match ours, so it hadn’t tried a single fault. Once we fixed the paths, we saw a test catch the fault we’d introduced.
 
 I was missing things too. By September, different parts of Rasputin handled essentially the same sign-in problem in different ways. I’d reviewed each change on its own merits. Getting them consistent again took us into November.
 
-We put our engineering principles in the brain so everyone had the same standards to work from. On September 19 we added a check to Rasputin’s continuous integration (CI) system to flag changes to the code behind our authentication decisions. [It caught a mismatch that evening](https://github.com/geekdojo/rasputin-control-plane/actions/runs/35485988443). We’d changed the code and left the old explanation in place.
+We put our engineering principles in the brain so everyone had the same standards to work from. On September 19 we added a check to Rasputin’s continuous integration (CI) system to flag changes to the code behind our authentication decisions. [It caught a mismatch that evening](https://github.com/geekdojo/rasputin-control-plane/actions/runs/35485988443). We’d changed the code and left the old explanation in place. The change merged seven minutes after the check failed. [The fix](https://github.com/geekdojo/rasputin-control-plane/pull/377) went in 38 minutes after that.
 
 I wanted someone to challenge the design while it was still cheap to change. An agent that misunderstands a requirement can write a perfectly good test for the wrong behavior.
 
 The first version of `dev-issue` we put together in late September already had [independent review](/developing-with-ai/adoption/independent-review/). The session I talked to coordinated three other agents. A builder proposed a plan. A reviewer challenged it and wrote test cases. Once I approved the plan, the builder wrote the code. A verifier checked out the finished change and ran those cases independently.
 
-I was surprised at [how quickly the code and tests improved](https://rasputin.geekdojo.com/devlog/017-optimizing-adversarial-ai-development/). The extra reviews cost more and took longer. On one issue I called a halt when we were about to start a sixth round of planning. The previous round hadn’t changed the design. Asking reviewers to explain who would be affected and how made it easier to decide when to stop.
+I was surprised at [how quickly the code and tests improved](https://rasputin.geekdojo.com/devlog/017-optimizing-adversarial-ai-development/). That first version cost more and took longer. The builder carried its planning conversation into the build. On one issue I called a halt when we were about to start a sixth round of planning. The previous round hadn’t changed the design. Asking reviewers to explain who would be affected and how made it easier to decide when to stop.
 
 ## I became the dispatcher
 
-I could leave an agent to work through a whole issue, so I started opening more sessions. By September I was trying to keep about 20 straight. I was mixing up conversations and making mistakes.
+By September I was trying to keep about 20 sessions straight. I was mixing up conversations and making mistakes.
 
 Then came that October feature with the 18 issue sessions. I needed another session to coordinate testing on the hardware. Two agents could be working on entirely separate pieces of code and still need exclusive use of the same equipment. When we finished I had to go back through the sessions one by one to close them out.
 
@@ -76,7 +77,7 @@ In [August I wrote about running Geekdojo](/developing-with-ai/company-of-one/).
 
 Rasputin’s CI was testing sign-in against real services and [loading the console in Chrome](https://github.com/geekdojo/rasputin-control-plane/actions/runs/45296216702). Independent agents were challenging the work before I saw the finished change. I couldn’t recall the last time I’d asked for an edit at that point. I was still finding plenty to change when I read the plans.
 
-On November 24 [we changed our merge policy](https://github.com/geekdojo/rasputin-control-plane/pull/591). At Geekdojo an agent can merge its own eligible pull requests. A fresh agent that didn’t write the change has to review the exact commit, and every CI check has to pass on that commit. The pull request must still be open with no blocking findings or outstanding human decisions. A new commit needs fresh review and checks.
+On November 24 [we changed our merge policy](https://github.com/geekdojo/rasputin-control-plane/pull/591). On Rasputin an agent could now merge its own eligible pull requests. A fresh agent that didn’t write the change has to review the exact commit, and every CI check has to pass on that commit. The pull request must still be open with no blocking findings or outstanding human decisions. If the agent edited the code again, we repeated both checks and review.
 
 I still approve product plans and decide whether to accept the finished work. I review and merge outside contributions and changes that publish to customers or the public. Production approvals and releases stay with me.
 
@@ -86,7 +87,13 @@ If my code reviews were still catching important mistakes, I’d keep doing them
 
 In December we started packaging the way we worked as [Geekdojo AI OS](https://github.com/geekdojo/geekdojo-ai-os-template). I wanted other teams to start with the same two advantages. A new agent could look up why a product worked the way it did. It could also follow a familiar process for changing it.
 
-At Geekdojo, the brain and the process live together in their own repository. The control plane and other parts of Rasputin each have their own code and checks. [The setup prompt](/developing-with-ai/start/) asks your assistant to record your principles and connect your first board. In [the first product tutorial](/developing-with-ai/first-product/) you’ll see how a story in that board becomes working code in a separate repository. By default, a person approves the plan, reviews the code and merges the change.
+At Geekdojo, the brain and the process live together in their own repository. The control plane and other parts of Rasputin each have their own code and checks. [The setup prompt](/developing-with-ai/start/) asks your assistant to record your principles and connect your first board. In [the first product tutorial](/developing-with-ai/first-product/) you’ll see how a story in that board becomes working code in a separate repository. We gave the choices I’d made along the way names. When I was reading every pull request and merging it myself, I was working the way we now call **Deliver**. When I kept the plan review and handed off routine merges, that was **Delegate**.
+
+{{< autonomy 3 >}} &nbsp; I review the plan and the pull request.
+
+{{< autonomy 4 >}} &nbsp; I review the plan and step in when a decision needs me.
+
+I’d happily use different settings in two repositories on the same day. What matters is where my review still catches something. [Try the same request at all five settings.](/developing-with-ai/#autonomy)
 
 ### From engineering decisions to product decisions
 

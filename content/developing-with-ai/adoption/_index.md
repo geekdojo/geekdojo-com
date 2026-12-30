@@ -1,13 +1,13 @@
 ---
 title: "From your first prompt to leading a team"
-description: "At first you direct every change. As agents take over writing code, testing and coordinating work, your job shifts toward product management. Which features should the team build? What can customers use today?"
+description: "Start with one question about two late deliveries. Learn to check an AI answer, explain what you want and decide what to hand over to a team of agents."
 layout: guide
 outputs: [HTML]
 problems:
-  - I got a convincing answer. How do I know it’s right?
-  - I have to explain the same project decisions in every chat.
-  - My agent knows the project, but I still walk it through every task.
-  - The tests passed. I still feel like I have to check everything myself.
-  - I spend my day switching between sessions to see who’s waiting.
-  - Several features are moving. Which ones do customers need first?
+  - How can I tell if an answer is right?
+  - Why am I explaining the same rule in every chat?
+  - How do I give an agent a change it can finish?
+  - The tests passed. What could they have missed?
+  - Which stories can my agents work on together?
+  - Which customer problem should we solve next?
 ---

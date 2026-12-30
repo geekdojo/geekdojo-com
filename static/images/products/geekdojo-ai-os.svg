@@ -1,16 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" stroke-linejoin="round">
-  <title>Geekdojo AI OS terminal</title>
-  <path d="M9 16 32 4q2-1 4 0l33 17-25 13Z" fill="#ff7744" stroke="#ff966a"/>
-  <path d="m28 9 23 12m-19-14 23 12" stroke="#9d2d0b" stroke-width="1.8"/>
-  <path d="m44 34 25-13v29L44 63Z" fill="#bd310a" stroke="#fd511d"/>
-  <path d="m49 32 1 27m5-24v10m4-12v10m4-12v10" stroke="#6e1903" stroke-width="2"/>
-  <g transform="matrix(1 .52 0 1 8 15)">
-    <rect width="37" height="30" rx="3" fill="#fa4616" stroke="#ff9465"/>
-    <rect x="3" y="3" width="31" height="24" rx="2" fill="#20242d"/>
-    <rect x="5" y="5" width="27" height="18" rx="2" fill="#090b10" stroke="#474b58"/>
-    <path d="m11 9 5 5-5 5m8 0h7" stroke="#ff6738" stroke-width="2.8"/>
-  </g>
-  <path d="m2 52 9-5 34 18-9 5Z" fill="#404554" stroke="#7b8393"/>
-  <path d="m9 52 25 13" stroke="#191a20" stroke-width="2.5" stroke-dasharray="3 1"/>
-  <path d="m34 62 4 2" stroke="#ff7846" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Geekdojo AI OS">
+  <title>Geekdojo AI OS</title>
+  <desc>Six isometric cubes arranged in a triangle.</desc>
+  <path fill="#00C58B" d="M48 8.3L59.864 15.15L59.864 28.85L48 35.7L36.136 28.85L36.136 15.15Z"/>
+  <path fill="#CDF43B" d="M36.136 15.15L48 8.3L59.864 15.15L48 22Z"/>
+  <path fill="#67E64A" d="M48 22L59.864 15.15L59.864 28.85L48 35.7Z"/>
+  <path fill="#00C58B" d="M33 34.3L44.864 41.15L44.864 54.85L33 61.7L21.136 54.85L21.136 41.15Z"/>
+  <path fill="#CDF43B" d="M21.136 41.15L33 34.3L44.864 41.15L33 48Z"/>
+  <path fill="#67E64A" d="M33 48L44.864 41.15L44.864 54.85L33 61.7Z"/>
+  <path fill="#00C58B" d="M63 34.3L74.864 41.15L74.864 54.85L63 61.7L51.136 54.85L51.136 41.15Z"/>
+  <path fill="#CDF43B" d="M51.136 41.15L63 34.3L74.864 41.15L63 48Z"/>
+  <path fill="#67E64A" d="M63 48L74.864 41.15L74.864 54.85L63 61.7Z"/>
+  <path fill="#00C58B" d="M18 60.3L29.864 67.15L29.864 80.85L18 87.7L6.136 80.85L6.136 67.15Z"/>
+  <path fill="#CDF43B" d="M6.136 67.15L18 60.3L29.864 67.15L18 74Z"/>
+  <path fill="#67E64A" d="M18 74L29.864 67.15L29.864 80.85L18 87.7Z"/>
+  <path fill="#00C58B" d="M48 60.3L59.864 67.15L59.864 80.85L48 87.7L36.136 80.85L36.136 67.15Z"/>
+  <path fill="#CDF43B" d="M36.136 67.15L48 60.3L59.864 67.15L48 74Z"/>
+  <path fill="#67E64A" d="M48 74L59.864 67.15L59.864 80.85L48 87.7Z"/>
+  <path fill="#00C58B" d="M78 60.3L89.864 67.15L89.864 80.85L78 87.7L66.136 80.85L66.136 67.15Z"/>
+  <path fill="#CDF43B" d="M66.136 67.15L78 60.3L89.864 67.15L78 74Z"/>
+  <path fill="#67E64A" d="M78 74L89.864 67.15L89.864 80.85L78 87.7Z"/>
 </svg>
