@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://geekdojo.com/images/workshop.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="me" href="https://hachyderm.io/@hoodoo5x5">
-<link rel="stylesheet" href="/styles.css?v=ee35ec869e30">
+<link rel="stylesheet" href="/styles.css?v=65d5f0b4f520">
 <script data-goatcounter="https://geekdojo.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -72,12 +72,22 @@
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap prose">
-    <h2>The workshop</h2>
-    <p>I develop and test Rasputin on real hardware in my workshop. I also run a 24-node
-    Raspberry Pi cluster in production, where I depend on the same software I ship to
-    customers.</p>
+<section class="band" id="workshop">
+  <div class="wrap workshop">
+    <div class="prose">
+      <h2>The workshop</h2>
+      <p>I develop and test Rasputin on real hardware in my workshop. I also run a 24-node
+      Raspberry Pi cluster in production, where I depend on the same software I ship to
+      customers.</p>
+    </div>
+    <figure class="figure">
+      <img src="/images/rasputin-bench-960.webp"
+           srcset="/images/rasputin-bench-480.webp 480w, /images/rasputin-bench-960.webp 960w"
+           sizes="(max-width: 640px) calc(100vw - 48px), (min-width: 1060px) 398px, 38vw"
+           width="960" height="1280" loading="lazy" decoding="async"
+           alt="An open rack on the workbench with stacked circuit boards, a network switch and a power supply.">
+      <figcaption class="figcap">The Rasputin bench rack.</figcaption>
+    </figure>
   </div>
 </section>
 

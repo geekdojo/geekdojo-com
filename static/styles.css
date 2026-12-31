@@ -253,6 +253,15 @@ h2 {
 .btn-ghost { color: var(--text); border: 1px solid var(--line); background: var(--bg); }
 .btn-ghost:hover { border-color: var(--accent-dim); color: var(--accent); }
 
+.workshop {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: clamp(2rem, 6vw, 4rem);
+  align-items: center;
+}
+.workshop .prose h2 { margin-top: 0; }
+.workshop .figure img { aspect-ratio: 1; object-fit: cover; }
+
 /* Kill UA figure margins (they inset ~40px and break the rail). */
 .figure { margin: 0; }
 .figure img {
@@ -330,6 +339,7 @@ h2 {
 .foot-fine { font-size: 0.85rem; }
 
 @media (max-width: 640px) {
+  .workshop { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero { padding: var(--space-hero-top-sm) 0 var(--space-hero-bottom-sm); }
   .band { padding: var(--space-band-sm) 0; }
 }
