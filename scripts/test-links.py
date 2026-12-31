@@ -14,6 +14,52 @@ CHECKER = Path(__file__).resolve().with_name("check-canonical-and-rasputin-links
 
 
 class LayoutChecks(unittest.TestCase):
+    def test_founder_film_release_and_preview(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            source = CHECKER.parent.parent
+            for folder in ("assets", "content", "data", "layouts", "static"):
+                shutil.copytree(source / folder, site / folder)
+            config = re.sub(r'(?m)^\s*founderPreview = ".*"$', '', (source / "hugo.toml").read_text())
+            poster = site / "assets/developing-with-ai/founder.webp"
+            poster.unlink(missing_ok=True)
+
+            def build(video_id):
+                settings = f'founderVideoID = "{video_id}"\n  founderPreview = "http://127.0.0.1:1234/"'
+                (site / "hugo.toml").write_text(re.sub(r'founderVideoID = ".*"', settings, config))
+                return subprocess.run(["hugo", "--minify", "--panicOnWarning"], cwd=site,
+                                      capture_output=True, text=True, timeout=60)
+
+            root = site / "public/developing-with-ai"
+            landing = root / "index.html"
+            story = root / "story/index.html"
+            hidden = build("")
+            self.assertEqual(hidden.returncode, 0, hidden.stdout + hidden.stderr)
+            self.assertIn("18 sessions by hand", landing.read_text())
+            for page in (landing, story):
+                self.assertNotIn("data-film-src", page.read_text())
+                self.assertNotIn("127.0.0.1", page.read_text())
+
+            missing = build("example1234")
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn("approved poster", missing.stdout + missing.stderr)
+
+            poster.write_bytes(b"test poster")
+            enabled = build("example1234")
+            self.assertEqual(enabled.returncode, 0, enabled.stdout + enabled.stderr)
+            for page in (landing, story):
+                html = page.read_text()
+                self.assertEqual(html.count("class=film-cover"), 1)
+                self.assertIn("https://youtu.be/example1234", html)
+                self.assertIn("https://www.youtube-nocookie.com/embed/example1234", html)
+                self.assertNotIn("127.0.0.1", html)
+                self.assertNotIn("<iframe", html)
+            self.assertNotIn("18 sessions by hand", landing.read_text())
+            for seconds in (195, 322, 479, 528):
+                self.assertIn(f"?t={seconds}", story.read_text())
+                self.assertIn(f"start={seconds}", story.read_text())
+            self.assertNotIn("example1234", (root / "index.xml").read_text())
+
     def test_only_the_product_root_uses_the_landing_layout(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)

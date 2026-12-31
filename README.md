@@ -56,6 +56,19 @@ page from the relevant index so readers can find it.
 | Tutorial lesson | [Specify the output](content/developing-with-ai/adoption/first-prompt/output/_index.md) uses `layout: lesson`. Set `short`, `takeaway` and `bridge` on every lesson. | Give the children of each unit consecutive weights starting at 2. The syllabus, unit menu and previous/next links share that order. |
 | Docs topic | [Setup](content/developing-with-ai/docs/setup/_index.md) uses `layout: doc-topic`. Set `short` for the navigation label. | Add the folder name to the relevant `reference` group’s `pages` list in the [docs index](content/developing-with-ai/docs/_index.md). |
 
+## Founder video
+
+Keep `params.founderVideoID` empty in `hugo.toml` until the episode is cleared
+for publication. The product page then keeps the written introduction and
+Our Story omits the player and chapter links. For a private rehearsal, set
+`params.founderPreview` in a local copy only. It takes a loopback player URL
+that accepts a `start` time in seconds. Only `hugo server` uses this setting.
+
+For release, verify signed-out playback, English captions and the setup link.
+Add the approved 1280 × 720 web poster as `assets/developing-with-ai/founder.webp`
+and set `founderVideoID` to the public YouTube ID. Keep the video and artwork
+masters out of Git. Check both pages and the four chapter jumps in Our Story.
+
 ## Verify the site
 
 Run these checks from the repository root with Node.js 22 or newer installed.

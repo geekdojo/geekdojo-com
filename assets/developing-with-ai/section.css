@@ -90,6 +90,43 @@
 .ai-story h2 .eyebrow { margin-bottom: .45rem; }
 .ai-story h2 .eyebrow:not(:first-child) { margin-top: 1.65rem; }
 .ai-story h2 > span:last-child { color: #fff; }
+.founder-film { scroll-margin: 1.5rem; }
+.guide-body .founder-film { margin-block: 1.75rem 2.5rem; }
+.founder-film :is(.film-cover, iframe) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  background: #000;
+}
+.film-cover { position: relative; }
+.founder-film .film-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  clip-path: polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch));
+}
+.film-play {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .65rem .95rem;
+  color: #0b0c0e;
+  background: var(--accent);
+  font: 700 .9rem/1 var(--mono);
+  clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+.film-cover:is(:hover,:focus-visible) .film-play { background: var(--ai-hover); }
+.founder-film figcaption { margin-top: .85rem; font-weight: 650; line-height: 1.35; text-wrap: balance; }
+.ai-story .founder-film ~ .exercise { margin-top: .55rem; }
+.film-chapter { display: inline-block; margin-bottom: 1rem; font-size: .95rem; font-weight: 600; text-decoration: none; }
+.film-chapter span:first-child { font-size: .8em; margin-right: .3rem; }
+.film-chapter span:last-child { font: .88em var(--mono); }
+.film-chapter:hover { text-decoration: underline; }
 .ai-pair .eyebrow { color: var(--accent); }
 .ai-pair .eyebrow + h2 { margin-top: 0; }
 .ai-hero .lede { max-width: 43ch; padding-right: 1rem; }
@@ -331,6 +368,8 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .guide-grid pre { padding: .75rem; }
 }
 @media (max-width: 380px) {
+  .ai-story .ai-pair > div > .eyebrow { letter-spacing: .08em; }
+  .film-play { padding: .5rem .7rem; font-size: .8rem; gap: .4rem; }
   .ai-support { padding: 1rem; }
   .ai-support .ai-sponsor { font-size: .94rem; }
   .adoption-guide .hero .eyebrow { letter-spacing: .09em; }

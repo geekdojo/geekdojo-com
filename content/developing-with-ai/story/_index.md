@@ -13,6 +13,8 @@ We built Geekdojo AI OS so coding agents could work from the same design decisio
 
 If those first prompts were walking pace, directing several features from one conversation in late November felt like doing 200 km/h. Looking back over six months, I can see six overlapping stages in how I got there.
 
+{{< founder-film >}}
+
 ## I knew what good code looked like
 
 I’ve been writing code since 1985. When I asked Claude to build some of the plumbing for Rasputin, I wanted to know whether I’d be happy putting my name on the code. The answer was emphatically yes. It was a considerable improvement over the Claude 3.x models I’d tried.
@@ -43,6 +45,8 @@ By September I knew what I wanted from the skill we now call [`dev-issue`](/deve
 
 In July we tried mutation testing. The tool deliberately breaks small pieces of code to see if the tests catch the damage. The first run came back green. The file paths the tool expected didn’t match ours, so it hadn’t tried a single fault. Once we fixed the paths, we saw a test catch the fault we’d introduced.
 
+{{< founder-film 195 "how we checked the tests" >}}
+
 I was missing things too. By September, different parts of Rasputin handled essentially the same sign-in problem in different ways. I’d reviewed each change on its own merits. Getting them consistent again took us into November.
 
 We put our engineering principles in the brain so everyone had the same standards to work from. On September 19 we added a check to Rasputin’s continuous integration (CI) system to flag changes to the code behind our authentication decisions. [It caught a mismatch that evening](https://github.com/geekdojo/rasputin-control-plane/actions/runs/35485988443). We’d changed the code and left the old explanation in place. The change merged seven minutes after the check failed. [The fix](https://github.com/geekdojo/rasputin-control-plane/pull/377) went in 38 minutes after that.
@@ -58,6 +62,8 @@ I was surprised at [how quickly the code and tests improved](https://rasputin.ge
 By September I was trying to keep about 20 sessions straight. I was mixing up conversations and making mistakes.
 
 Then came that October feature with the 18 issue sessions. I needed another session to coordinate testing on the hardware. Two agents could be working on entirely separate pieces of code and still need exclusive use of the same equipment. When we finished I had to go back through the sessions one by one to close them out.
+
+{{< founder-film 322 "how we coordinated a feature" >}}
 
 I asked Claude to use that feature as the model for [`dev-feature`](/developing-with-ai/adoption/feature-coordination/). One managing session took over the coordination I’d done by hand. It could start independent issues straight away and hold back a change that needed code another agent was still writing. If one issue needed a decision from me, the others could keep going.
 
@@ -81,6 +87,8 @@ On November 24 [we changed our merge policy](https://github.com/geekdojo/rasputi
 
 I still approve product plans and decide whether to accept the finished work. I review and merge outside contributions and changes that publish to customers or the public. Production approvals and releases stay with me.
 
+{{< founder-film 479 "when an agent can merge" >}}
+
 If my code reviews were still catching important mistakes, I’d keep doing them. After that green run in July, I’d also want to see the tests catch a known fault before relying on them.
 
 ### How Geekdojo AI OS adapts to your project
@@ -98,6 +106,8 @@ I’d happily use different settings in two repositories on the same day. What m
 ### From engineering decisions to product decisions
 
 By December I had ten or more features in progress across two products. In effect, the agents had become my Scrum team and I’d become the product manager. Six months after reading that first bit of code, I was deciding which customer problems deserved the attention of several groups of agents working in parallel.
+
+{{< founder-film 528 "how my job changed" >}}
 
 On December 22 I read an epic plan that left out a way for people to share settings. We’d never written down why they needed it. Every test in the plan could have passed and people still wouldn’t have been able to share their settings. I asked Claude to question me about the gaps before it tried again. Now we have that conversation before the agent drafts an epic plan, and I give the go-ahead for each feature to start.
 

@@ -32,10 +32,15 @@
       <span class="eyebrow">Eventually, you’re asking</span>
       <span>“Which customer problem should we solve next?”</span>
     </h2>
-    <div class="prose">
+    {{- $film := partial "ai-founder.html" (dict) }}
+    <div{{ if not $film }} class="prose"{{ end }}>
       <p class="eyebrow">Six months at Geekdojo · 2026</p>
+      {{ with $film }}
+      {{ . }}
+      {{ else }}
       <p>In May, I was checking the first lines of code Claude wrote for Rasputin, the system I’m building to run a cluster of computers at home. In October, I opened and named 18 sessions by hand for one feature.</p>
       <p>By December, the agents were my Scrum team. I was deciding which customer problems to tackle across two products. That’s when I spotted a plan that could pass every test and still leave people unable to share their settings.</p>
+      {{ end }}
       <a class="exercise" href="story/">Read how my job changed <span aria-hidden="true">→</span></a>
     </div>
   </div>
