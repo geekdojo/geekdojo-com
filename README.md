@@ -58,16 +58,20 @@ page from the relevant index so readers can find it.
 
 ## Founder video
 
-Keep `params.founderVideoID` empty in `hugo.toml` until the episode is cleared
-for publication. The product page then keeps the written introduction and
-Our Story omits the player and chapter links. For a private rehearsal, set
-`params.founderPreview` in a local copy only. It takes a loopback player URL
-that accepts a `start` time in seconds. Only `hugo server` uses this setting.
+The product page and Our Story use the same YouTube upload, configured by
+`params.founderVideoID` in `hugo.toml`. The title opens YouTube directly.
+Selecting the poster or a chapter loads the embedded player on demand.
+The web poster lives at `assets/developing-with-ai/founder.webp`. Keep the
+video and artwork masters out of Git.
 
-For release, verify signed-out playback, English captions and the setup link.
-Add the approved 1280 × 720 web poster as `assets/developing-with-ai/founder.webp`
-and set `founderVideoID` to the public YouTube ID. Keep the video and artwork
-masters out of Git. Check both pages and the four chapter jumps in Our Story.
+Before merging the website release, verify signed-out playback, the four
+chapter jumps, English captions and the setup link. The release uses the
+existing upload. No link changes are needed when its visibility changes.
+
+To hide the episode, clear `founderVideoID`. This restores the written
+introduction and hides the chapter links. For local rehearsals only,
+`hugo server` accepts a loopback player URL in `params.founderPreview`
+with a `start` time in seconds.
 
 ## Verify the site
 

@@ -14,8 +14,8 @@ disableKinds = ["home", "taxonomy", "term"]
 
 [params]
   description = "Independent software, built to put you in control. Home of Rasputin, Human System and Geekdojo AI OS."
-  # Leave empty until the founder film is public and signed-out playback works.
-  founderVideoID = ""
+  # Shared by both players and the chapter links in Our Story.
+  founderVideoID = "390qXUdJJBc"
 
 [markup]
   [markup.goldmark]

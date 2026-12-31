@@ -50,7 +50,7 @@ class LayoutChecks(unittest.TestCase):
             for page in (landing, story):
                 html = page.read_text()
                 self.assertEqual(html.count("class=film-cover"), 1)
-                self.assertIn("https://youtu.be/example1234", html)
+                self.assertIn("class=film-watch href=https://youtu.be/example1234", html)
                 self.assertIn("https://www.youtube-nocookie.com/embed/example1234", html)
                 self.assertNotIn("127.0.0.1", html)
                 self.assertNotIn("<iframe", html)

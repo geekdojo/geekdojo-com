@@ -27,7 +27,11 @@
       {{- else }}
         {{- errorf "The founder film needs its approved poster at assets/developing-with-ai/founder.webp" -}}
       {{- end }}
-      <figcaption>{{ $title }}</figcaption>
+      <figcaption>
+        {{- if $preview }}{{ $title }}{{ else -}}
+          <a class="film-watch" href="{{ $watch }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $title }} on YouTube (opens in a new tab)">{{ $title }}</a>
+        {{- end -}}
+      </figcaption>
     </figure>
     {{- with resources.Get "developing-with-ai/film.js" | minify | fingerprint }}
     <script defer src="{{ .RelPermalink }}"></script>

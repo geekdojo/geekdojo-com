@@ -122,6 +122,9 @@
 }
 .film-cover:is(:hover,:focus-visible) .film-play { background: var(--ai-hover); }
 .founder-film figcaption { margin-top: .85rem; font-weight: 650; line-height: 1.35; text-wrap: balance; }
+.founder-film .film-watch { color: var(--text); text-decoration: none; }
+.film-watch::after { content: " ↗"; color: var(--accent); }
+.founder-film .film-watch:hover { color: var(--ai-hover); text-decoration: underline; }
 .ai-story .founder-film ~ .exercise { margin-top: .55rem; }
 .film-chapter { display: inline-block; margin-bottom: 1rem; font-size: .95rem; font-weight: 600; text-decoration: none; }
 .film-chapter span:first-child { font-size: .8em; margin-right: .3rem; }
