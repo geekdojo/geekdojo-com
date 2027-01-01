@@ -13,8 +13,9 @@
   {{- if .start -}}
     {{- $seconds := int .start -}}
     {{- $time := printf "%d:%02d" (div $seconds 60) (mod $seconds 60) -}}
-    <a class="film-chapter" href="{{ $watch }}?{{ if $preview }}start{{ else }}t{{ end }}={{ $seconds }}" data-film-src="{{ $embed }}&amp;start={{ $seconds }}">
-      <span aria-hidden="true">▶</span> Watch {{ .chapter }} <span>({{ $time }})</span>
+    <a class="film-chapter" href="{{ $watch }}?{{ if $preview }}start{{ else }}t{{ end }}={{ $seconds }}"
+       target="_blank" rel="noopener noreferrer" aria-label="Watch {{ .chapter }} at {{ $time }}{{ if not $preview }} on YouTube{{ end }} (opens in a new tab)">
+      <span aria-hidden="true">▶</span> Watch {{ .chapter }} <span>({{ $time }}) ↗</span>
     </a>
   {{- else -}}
     <figure class="founder-film" id="founder-film">

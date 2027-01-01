@@ -59,8 +59,8 @@ page from the relevant index so readers can find it.
 ## Founder video
 
 The product page and Our Story use the same YouTube upload, configured by
-`params.founderVideoID` in `hugo.toml`. The title opens YouTube directly.
-Selecting the poster or a chapter loads the embedded player on demand.
+`params.founderVideoID` in `hugo.toml`. The poster loads the embedded player
+on demand. The title and chapter links open YouTube directly in a new tab.
 The web poster lives at `assets/developing-with-ai/founder.webp`. Keep the
 video and artwork masters out of Git.
 

@@ -55,9 +55,13 @@ class LayoutChecks(unittest.TestCase):
                 self.assertNotIn("127.0.0.1", html)
                 self.assertNotIn("<iframe", html)
             self.assertNotIn("18 sessions by hand", landing.read_text())
+            # Starting mid-video in the embedded player can leave a black frame.
+            # Only the poster should opt in to inline playback.
+            article = story.read_text()
+            self.assertEqual(article.count("data-film-src="), 1)
+            self.assertEqual(article.count("class=film-chapter"), 4)
             for seconds in (195, 322, 479, 528):
-                self.assertIn(f"?t={seconds}", story.read_text())
-                self.assertIn(f"start={seconds}", story.read_text())
+                self.assertIn(f'https://youtu.be/example1234?t={seconds}" target=_blank', article)
             self.assertNotIn("example1234", (root / "index.xml").read_text())
 
     def test_only_the_product_root_uses_the_landing_layout(self):

@@ -7,13 +7,17 @@ player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
 player.allowFullscreen = true;
 player.referrerPolicy = 'strict-origin-when-cross-origin';
 
-for (const link of document.querySelectorAll('[data-film-src]')) {
-  link.addEventListener('click', event => {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    player.src = link.dataset.filmSrc;
-    if (!player.isConnected) cover.replaceWith(player);
-    if (link !== cover) film.scrollIntoView({ block: 'center' });
-    player.focus({ preventScroll: true });
+cover.addEventListener('click', event => {
+  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  player.src = cover.dataset.filmSrc;
+  cover.replaceWith(player);
+  player.focus({ preventScroll: true });
+});
+
+// Stop inline playback when a reader opens the film or a chapter in a new tab.
+for (const link of document.querySelectorAll('.film-chapter, .film-watch')) {
+  link.addEventListener('click', () => {
+    if (player.isConnected) player.replaceWith(cover);
   });
 }
