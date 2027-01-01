@@ -11,7 +11,7 @@ bridge: "You’ve agreed on the result. How will you know whether the test can a
 
 You have a story. Now you get to ask **“How are you going to build this?”**
 
-Here’s a sample plan from an agent using [`dev-issue`](/developing-with-ai/docs/development/#dev-issue).
+Here’s a sample plan from an agent using [`dev-story`](/developing-with-ai/docs/development/#dev-story).
 
 ## Review the proposed plan
 

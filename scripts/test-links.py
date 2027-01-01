@@ -109,6 +109,8 @@ class Skills(HTMLParser):
     def __init__(self, file):
         super().__init__()
         self.links = {}
+        self.ids = set()
+        self.skill_rows = []
         self.commands = {}
         self.key = self.href = None
         self.feed(file.read_text(encoding="utf-8"))
@@ -116,6 +118,10 @@ class Skills(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "tr":
+            self.skill_rows.append([])
         if tag == "details" and attrs.get("id", "").startswith("usage-"):
             self.key = attrs["id"][6:]
             if self.key in self.commands:
@@ -135,6 +141,8 @@ class Skills(HTMLParser):
             self.commands[self.key].append(text)
         if self.href and text in self.names:
             self.links.setdefault(text, []).append(self.href)
+            if self.skill_rows:
+                self.skill_rows[-1].append(text)
 
     names = json.loads((CHECKER.parent.parent / "data/ai_os_inventory.json").read_text())["skills"]
 
@@ -188,6 +196,22 @@ class LinkChecks(unittest.TestCase):
                     self.assertTrue(anchor)
                     self.assertEqual(self.public / page.lstrip("/") / "index.html", file)
         self.assertCountEqual(uses, Skills.names)
+
+    def test_development_directory_follows_each_work_type_from_planning_to_closeout(self):
+        docs = self.public / "developing-with-ai/docs"
+        directory = Skills(docs / "skills/index.html")
+        self.assertTrue({"software-development", "planning", "development", "closeout"} <= directory.ids)
+        phases = {"-create": "planning", "": "development", "-close": "closing"}
+        chapters = {name: Skills(docs / name / "index.html") for name in phases.values()}
+        for kind in ("story", "bug", "feature", "epic"):
+            with self.subTest(kind=kind):
+                self.assertIn([f"dev-{kind}{suffix}" for suffix in phases], directory.skill_rows)
+                for suffix, chapter in phases.items():
+                    skill = f"dev-{kind}{suffix}"
+                    self.assertEqual(directory.links[skill], [f"/developing-with-ai/docs/{chapter}/#{skill}"])
+                self.assertIn("create-" + kind, chapters["planning"].ids)
+        self.assertIn("dev-issue", chapters["development"].ids)
+        self.assertIn("dev-issue-close", chapters["closing"].ids)
 
     def test_docs_root_is_required(self):
         (self.public / "developing-with-ai/docs/index.html").unlink()

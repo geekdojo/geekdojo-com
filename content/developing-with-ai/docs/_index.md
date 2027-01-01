@@ -40,7 +40,7 @@ reference:
     pages: [skills, setup, brain, autonomy]
   - name: Company & content
     pages: [strategy, branding, custom-skills, content]
-  - name: Working with agents
+  - name: Software Development
     pages: [workflow, planning, projects, board, scheduling, development, review, closing]
   - name: Maintenance
     pages: [multiple-teams, updates, troubleshooting]
@@ -58,10 +58,10 @@ moved:
   autonomy: "autonomy/#autonomy"
   concurrency: "autonomy/#concurrency"
   set-a-default-and-make-exceptions: "autonomy/#set-a-default-and-make-exceptions"
-  create-bug: "planning/#create-bug"
-  one-story: "planning/#create-story"
-  one-feature: "planning/#create-feature"
-  one-epic: "planning/#create-epic"
+  create-bug: "planning/#dev-bug-create"
+  one-story: "planning/#dev-story-create"
+  one-feature: "planning/#dev-feature-create"
+  one-epic: "planning/#dev-epic-create"
   closeout: "closing/#closeout"
   board: "scheduling/#board"
   scheduling: "scheduling/#scheduling"

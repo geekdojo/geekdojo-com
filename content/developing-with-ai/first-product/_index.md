@@ -85,7 +85,7 @@ Ask [os-view](/developing-with-ai/docs/brain/#view-the-brain) to open the record
 
 ## 3. Create a GitHub story {#story}
 
-A story describes one result a customer needs. Select {{< ai-skill "create-story" >}} and describe the result in Maya’s terms.
+A story describes one result a customer needs. Select {{< ai-skill "dev-story-create" >}} and describe the result in Maya’s terms.
 
 > Maya needs a command she can run at the start of her shift. Give her the late deliveries for North, most overdue first. As the Dispatch owner, I want each dispatcher to see only the selected depot so they never call the wrong driver. Even if South’s S03 is an hour late, keep it off Maya’s North list.
 >
@@ -123,9 +123,9 @@ Confirm that the issue will go to **OWNER/practice-ai-os**. Approve filing that 
 
 Open the story in GitHub. Refresh the board and check the same issue appears there. Keep its full URL for the next session. If the board update failed, add the existing issue once.
 
-## 4. Run dev-issue {#first-issue}
+## 4. Run dev-story {#first-issue}
 
-Open a fresh AI OS session. Select {{< ai-skill "dev-issue" >}} and replace the bracketed text with the URL you just checked.
+Open a fresh AI OS session. Select {{< ai-skill "dev-story" >}} and replace the bracketed text with the URL you just checked.
 
 > Work on [paste the story URL]. Read the brain and confirm which application should change. Use the separate Dispatch checkout at ../dispatch. Show me the plan and numbered tests. Wait for my approval before implementing.
 
@@ -175,6 +175,6 @@ Run `python3 -B -m unittest discover -s tests -v` in the same worktree. Check th
 
 At **Deliver**, the agent brings you the application pull request [once it’s out of draft](/developing-with-ai/docs/review/#ready-for-review). Open it then. Follow its link back to the story and check that the story links to the PR. Look for passing **Dispatch CLI tests** runs on both the push and the pull request for the exact commit the reviewer checked. If GitHub Actions is unavailable, stop at the local demonstration.
 
-Ask the agent to verify the current branch and PR revisions [against the application’s checks](/developing-with-ai/docs/review/#verification). Once the checks and review pass, you decide whether to merge. Tell the same session when you have. It moves the story to Built, and to Validated once it has shown the command working. To try the merged command yourself, run `git pull` in the `dispatch` folder next to your AI OS folder, not in the worktree. Then tell the session whether you accept the result and want the GitHub issue closed. When you’re finished testing, ask for [`dev-issue-close`](/developing-with-ai/docs/closing/#closeout) to check the evidence and clean up the session’s worktree if it’s safe to remove.
+Ask the agent to verify the current branch and PR revisions [against the application’s checks](/developing-with-ai/docs/review/#verification). Once the checks and review pass, you decide whether to merge. Tell the same session when you have. It moves the story to Built, and to Validated once it has shown the command working. To try the merged command yourself, run `git pull` in the `dispatch` folder next to your AI OS folder, not in the worktree. Then tell the session whether you accept the result and want the GitHub issue closed. When you’re finished testing, ask for [`dev-story-close`](/developing-with-ai/docs/closing/#dev-story-close) to check the evidence and clean up the session’s worktree if it’s safe to remove.
 
 Maya can now make her first call. Open a fresh session in your AI OS folder. Ask why S03 must stay off her list, who can merge the next Dispatch change and where those decisions are recorded. Then try another story on your own product. The next exercises imagine a dashboard that builds on Maya’s command-line tool. [Try the next product decision](/developing-with-ai/adoption/project-context/) or [see how to coordinate a whole feature](/developing-with-ai/adoption/feature-coordination/).

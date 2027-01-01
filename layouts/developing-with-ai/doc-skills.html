@@ -5,13 +5,13 @@
     <header class="doc-head">
       <p class="eyebrow"><a href="{{ .Parent.RelPermalink }}">Geekdojo AI OS docs</a></p>
       <h1>{{ .Title }}</h1>
-      <p>Select any of the {{ partial "skill-count.html" . }} built-in skills. Open <strong>Usage</strong> for the Claude Code and Codex commands, prerequisites and results. <a href="../custom-skills/">Create and share your own skills</a>.</p>
+      <p>Select one of the {{ partial "skill-count.html" . }} built-in skills, then open <strong>Usage</strong> for commands, prerequisites and results. <a href="../custom-skills/">Create and share your own skills</a>.</p>
     </header>
     <table class="skills-map">
-      <caption class="visually-hidden">The {{ partial "skill-count.html" . }} Geekdojo AI OS skills grouped by domain</caption>
+      <caption class="visually-hidden">Team setup, shared brain, company and content skills</caption>
       <thead><tr><th scope="col">Domain</th><th scope="col">Skills and purpose</th></tr></thead>
       <tbody>
-      {{- range hugo.Data.skills }}
+      {{- range where hugo.Data.skills "workTypes" "eq" nil }}
         <tr id="{{ .name | anchorize }}">
           <th scope="row"><span>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"{{ with .notice }} data-license="{{ . }}"{{ end }}><path d="{{ .icon }}"/></svg>
@@ -26,6 +26,42 @@
       {{- end }}
       </tbody>
     </table>
+    {{- range where hugo.Data.skills "workTypes" "ne" nil }}
+    <section class="dev-skills" id="{{ .name | anchorize }}" aria-labelledby="dev-heading">
+      <h2 id="dev-heading">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ .icon }}"/></svg>
+        {{ .name }}
+      </h2>
+      <p>Already have an issue? Start with Development. Only the owner can request closeout.</p>
+      {{- $skills := partial "skill-map.html" $ }}
+      {{- $phases := slice "Planning" "Development" "Closeout" }}
+      <table>
+        <caption class="visually-hidden">{{ .name }} skills by work type and phase</caption>
+        <thead><tr>
+          <th scope="col">Work type</th>
+          {{- range $phases }}<th scope="col" id="{{ . | anchorize }}">{{ . }}</th>{{ end }}
+        </tr></thead>
+        <tbody>
+        {{- range .workTypes }}
+          {{- $base := printf "dev-%s" (lower .) }}
+          <tr>
+            <th scope="row">{{ . }}</th>
+            {{- range $i, $suffix := slice "-create" "" "-close" }}
+              {{- $name := printf "%s%s" $base $suffix }}
+              {{- with index $skills $name }}
+              <td><a href="{{ $.Parent.RelPermalink }}{{ .href }}">
+                <span class="dev-phase" aria-hidden="true">{{ index $phases $i }}</span>
+                <code>{{ .name }}</code>
+                <span>{{ .purpose }}</span>
+              </a></td>
+              {{- else }}{{ errorf "Missing Software Development skill %s" $name }}{{ end -}}
+            {{- end }}
+          </tr>
+        {{- end }}
+        </tbody>
+      </table>
+    </section>
+    {{- end }}
     <p class="docs-start">First time here? <a href="../../start/">Set up AI OS</a> or <a href="../../first-product/">build your first product</a>.</p>
   </article>
 </div>

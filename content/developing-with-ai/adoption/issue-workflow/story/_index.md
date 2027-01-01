@@ -27,4 +27,4 @@ When I start my shift, I want to run one command for North and see its late deli
 The word **see** matters. You can sit down at a keyboard and try this yourself.
 {{< /reveal >}}
 
-The [`create-story` skill](/developing-with-ai/docs/planning/#create-story) helps turn that sentence into a draft. Your next job is to give it an example.
+The [`dev-story-create` skill](/developing-with-ai/docs/planning/#dev-story-create) helps turn that sentence into a draft. Your next job is to give it an example.
