@@ -19,7 +19,7 @@ Imagine Maya already has a dashboard showing current deliveries. We’ll use it 
 
 ## Decide what to ask for
 
-A *feature* is something useful a customer can do. It might take several stories to get there. Here’s a first draft for [`create-feature`](/developing-with-ai/docs/planning/#create-feature).
+A *feature* is something useful a customer can do. It might take several stories to get there. Here’s a first draft for [`dev-feature-create`](/developing-with-ai/docs/planning/#dev-feature-create).
 
 > Put the late deliveries on the dashboard.
 

@@ -34,9 +34,9 @@ Copying the list would leave Jo with stale data. Ask for two features instead. F
 
 When you’re ready to do this on a real product, start in your [team’s AI OS folder](../setup/). Substitute the customer outcome and product you’ve chosen. Review drafts before authorizing any changes to GitHub.
 
-1. Use [create-epic](../planning/#create-epic) to define the outcome and proposed features.
-2. Use [create-feature](../planning/#create-feature) for each feature, starting with the prerequisites. Check the link to the parent epic. In the example, **Share a view** should list **Save a personal view** under [Blocked by](../scheduling/#scheduling).
-3. Use [create-story](../planning/#create-story) for the individual changes. Confirm the stories appear as children of the right features on the [product board](../board/). Check where each issue lives and which repositories its implementation will touch.
+1. Use [dev-epic-create](../planning/#dev-epic-create) to define the outcome and proposed features.
+2. Use [dev-feature-create](../planning/#dev-feature-create) for each feature, starting with the prerequisites. Check the link to the parent epic. In the example, **Share a view** should list **Save a personal view** under [Blocked by](../scheduling/#scheduling).
+3. Use [dev-story-create](../planning/#dev-story-create) for the individual changes. Confirm the stories appear as children of the right features on the [product board](../board/). Check where each issue lives and which repositories its implementation will touch.
 
 ## Find today’s decision
 

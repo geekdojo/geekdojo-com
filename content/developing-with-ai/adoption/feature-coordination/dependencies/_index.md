@@ -20,7 +20,7 @@ Write **List**, **Choose** and **Remember** on paper. Draw an arrow from the sto
 {{< reveal "Check your arrow" >}}
 **Choose → Remember** means “finish Choose before starting Remember.” This is a *dependency*. List can use a sample depot, so it needs no arrow.
 {{< /reveal >}}
-In AI OS, [`create-feature`](/developing-with-ai/docs/planning/#create-feature) maps the dependency. When you approve the stories, [`create-story`](/developing-with-ai/docs/planning/#create-story) links them in GitHub so Remember shows **Blocked by** Choose.
+In AI OS, [`dev-feature-create`](/developing-with-ai/docs/planning/#dev-feature-create) maps the dependency. When you approve the stories, [`dev-story-create`](/developing-with-ai/docs/planning/#dev-story-create) links them in GitHub so Remember shows **Blocked by** Choose.
 
 ## Try it yourself
 

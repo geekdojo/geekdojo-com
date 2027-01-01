@@ -15,7 +15,7 @@ An *epic* groups several features around one customer outcome. In Dispatch, Maya
 
 ## Interview the owner
 
-Here’s a request for [`create-epic`](/developing-with-ai/docs/planning/#create-epic).
+Here’s a request for [`dev-epic-create`](/developing-with-ai/docs/planning/#dev-epic-create).
 
 > Jo should be able to start a South shift with Maya’s late deliveries filter and sort order. Ask me about the handoff before drafting the epic. Wait before filing anything.
 

@@ -71,9 +71,10 @@ Two other states explain why work stopped.
 
 ## Who manages the work? {#responsibilities}
 
-The owner chooses the goal and the [level of autonomy](../autonomy/). The [planning skills](../planning/) draft the issues. After filing, you choose which development skill to start.
+The owner chooses the goal and the [level of autonomy](../autonomy/). The [planning skills](../planning/) draft the issues. After filing, choose the [Software Development skill](../skills/#software-development) that matches the work.
 
-- [`dev-issue`](../development/#dev-issue) handles one story or bug under the applicable review and approval rules.
+- [`dev-story`](../development/#dev-story) builds a change and checks it against the story’s acceptance criteria.
+- [`dev-bug`](../development/#dev-bug) reproduces a failure and checks that the fix prevents it from recurring.
 - [`dev-feature`](../development/#dev-feature) coordinates related issues and checks that the pieces work together.
 - [`dev-epic`](../development/#dev-epic) coordinates feature managers and checks the customer’s goal across features.
 

@@ -42,7 +42,7 @@ If the application tracks its assistant settings in Git, keep those settings int
 
 ## Check both sessions {#verify}
 
-Two clients can each have a story numbered 12. Before asking [dev-issue](../development/#dev-issue) to start work, check the default issue repository for the intended product. For a different repository, supply the full issue URL.
+Two clients can each have a story numbered 12. Before asking [dev-story](../development/#dev-story) to start work, check the default issue repository for the intended product. For a different repository, supply the full issue URL.
 
 > Which team and product am I working on? Show me the full reference for #12, the product board, each repository the story would change and where you’ll wait for me. Don’t claim the issue.
 

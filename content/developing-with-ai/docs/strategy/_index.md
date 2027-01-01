@@ -27,7 +27,7 @@ The agent asks one question at a time to fill material gaps. Check that the draf
 
 Once the company owner approves the summary and the update to the [shared brain](../brain/#brain-changes), the agent saves `company/strategy.md`. Follow the links from both `index.md` and `company/index.md` to verify the same strategy appears in each place. Check the links from the strategy to the relevant program and product briefs.
 
-The skill leaves product decisions, GitHub issues and board order unchanged. Use [create-epic](../planning/#create-epic) separately when a priority is ready for planning.
+The skill leaves product decisions, GitHub issues and board order unchanged. Use [dev-epic-create](../planning/#dev-epic-create) separately when a priority is ready for planning.
 
 ## Try the decision in a fresh session
 

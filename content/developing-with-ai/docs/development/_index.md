@@ -21,15 +21,27 @@ The agent checks the issue, then confirms each repository the work will change a
 
 Check the [autonomy settings](../autonomy/) and exceptions for each target. At **Assist**, or when a human owns implementation, the agent offers advice and leaves the issue unclaimed. At **Implement**, the agent writes and tests the code. The owner reviews the changes before commit, authorizes any push or pull request and integrates the change.
 
-## dev-issue {#dev-issue}
+<p class="moved-doc" id="dev-issue">Choose <a href="#dev-story"><code>dev-story</code></a> for a change or <a href="#dev-bug"><code>dev-bug</code></a> for a fix.</p>
 
-Use `dev-issue` for a single story or bug. Ask the agent to explain the intended outcome and where it needs your approval.
+## dev-story {#dev-story}
 
-{{< usage "dev-issue" >}}
+Use `dev-story` for one change a customer can see or use. Ask the agent to demonstrate the result with an example from the story. In the [Dispatch walkthrough](/developing-with-ai/first-product/#verify), Maya needs to see the most overdue delivery first. Check which delivery appears at the top of her list.
+
+{{< usage "dev-story" >}}
+
+## dev-bug {#dev-bug}
+
+Use `dev-bug` when existing behavior breaks. If Maya switches depots and still sees the previous depot’s deliveries, ask the agent to reproduce that sequence on the affected build.
+
+{{< usage "dev-bug" >}}
+
+Look for a regression test that fails before the fix and passes afterward. If the failure is intermittent and the agent can’t reproduce it, agree on what evidence would show the fix worked.
+
+## What stories and bugs share
 
 1. **Claim the work.** If the work is available and the agent may implement it, the agent checks [dependencies and reservations](../scheduling/), claims the issue and moves it to **In progress**.
 2. **Review the plan.** Check the proposed changes, exclusions and acceptance tests. The owner approves the plan unless an approved **Direct** plan already covers this work and the applicable rules allow it.
-3. **Check the result.** The builder works in a separate working copy for each target. For a bug fix, look for a test that reproduced the problem before the fix and passed afterward. A [fresh reviewer](../review/#independent-review) checks the change.
+3. **Check the result.** The builder works in a separate working copy for each target. A [fresh reviewer](../review/#independent-review) checks the change.
 4. **Confirm integration.** Each pull request links to the issue. The agent adds the return link once the [pull request is ready](../review/#ready-for-review). Check which revisions landed and which tests still need to run with other changes.
 
 ## dev-feature {#dev-feature}
@@ -38,13 +50,13 @@ Use `dev-feature` to manage related stories and bugs. Ask which issues can proce
 
 {{< usage "dev-feature" >}}
 
-The manager checks the approved child issues, reserves resources and starts separate `dev-issue` sessions for eligible work. If your assistant can’t launch sessions, carry the manager’s brief into each new session and return its results. After integration, the manager groups related checks into a functional test of the feature.
+The manager checks the approved child issues, reserves resources and starts a [`dev-story`](#dev-story) or [`dev-bug`](#dev-bug) session for each eligible issue. If your assistant can’t launch sessions, carry the manager’s brief into each new session and return its results. After integration, the manager groups related checks into a functional test of the feature.
 
 ### When a check fails
 
-- **A story fails its own test.** Return the evidence to the original builder for a fix and a rerun.
+- **A story or bug fix fails its own test.** Return the evidence to the original builder for a fix and a rerun.
 - **A later feature broke a story that passed.** Both managers agree who will fix it and which checks to repeat on the combined build. Reopening a closed issue requires the owner’s approval.
-- **The defect is unrelated.** Record the failure, continue unaffected checks and use [`create-bug`](../planning/#create-bug) to draft a separate issue.
+- **The defect is unrelated.** Record the failure, continue unaffected checks and use [`dev-bug-create`](../planning/#dev-bug-create) to draft a separate issue.
 - **The expected behavior is unclear.** Show the owner what happened and ask for a decision before changing the requirement.
 
 ## dev-epic {#dev-epic}

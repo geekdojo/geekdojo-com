@@ -26,7 +26,8 @@ Once an open issue reaches **Shipped**, refresh to see **Close** in place of **W
 
 | Issue type | Work | Close |
 | --- | --- | --- |
-| Story or bug | [`dev-issue`](../development/#dev-issue) | [`dev-issue-close`](../closing/#dev-issue-close) |
+| Story | [`dev-story`](../development/#dev-story) | [`dev-story-close`](../closing/#dev-story-close) |
+| Bug | [`dev-bug`](../development/#dev-bug) | [`dev-bug-close`](../closing/#dev-bug-close) |
 | Feature | [`dev-feature`](../development/#dev-feature) | [`dev-feature-close`](../closing/#dev-feature-close) |
 | Epic | [`dev-epic`](../development/#dev-epic) | [`dev-epic-close`](../closing/#dev-epic-close) |
 
@@ -36,6 +37,6 @@ In the text view, ask for the skill by name and supply the full issue URL. Confi
 
 **An issue is missing.** Open the issue in GitHub. Check its state, the repository registered in the product brief and membership in the correct Project. An item can fall outside the first 100 rows. If placement failed, get approval to add the existing issue once. Refresh and check the full reference before retrying.
 
-**A button is missing.** Check the issue type and [Project status](../workflow/#states). When a repository has no issue types, use the appropriate title prefix — `[Story]`, `[Bug]`, `[Feature]` or `[Epic]`.
+**A button is missing.** Check the issue type and [Project status](../workflow/#states). If a repository uses a generic type or has no issue types, start the title with `[Story]`, `[Bug]`, `[Feature]` or `[Epic]`. If a recognized type and the title disagree, confirm the correct type before proceeding.
 
 **A refresh is slow.** Treat the previous snapshot as read-only. The pane checks GitHub again before starting a request. If that check takes ten seconds or the action changes, the request expires. Read the refreshed row and choose again. **Retry** reloads the board without repeating an action. If the terminal command times out, check connectivity and your account privately with `gh auth status`.

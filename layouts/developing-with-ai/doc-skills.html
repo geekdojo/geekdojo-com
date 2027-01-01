@@ -19,7 +19,7 @@
           </span></th>
           <td><ul>
             {{- range .skills }}
-              <li><a href="{{ $.Parent.RelPermalink }}{{ .href }}"><code>{{ .name }}</code><span>{{ .purpose }}</span><b aria-hidden="true">→</b></a></li>
+              <li{{ with .oldAnchor }} id="{{ . }}"{{ end }}><a href="{{ $.Parent.RelPermalink }}{{ .href }}"><code>{{ .name }}</code><span>{{ .purpose }}</span><b aria-hidden="true">→</b></a></li>
             {{- end }}
           </ul></td>
         </tr>

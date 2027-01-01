@@ -69,4 +69,4 @@ Ask the owner for the team repository URL. Replace `[ADDRESS]` in the [join prom
 
 Approve the intended team and folders. If the team has a [company plugin](../custom-skills/#install), you can opt in separately. To start directly in an application or worktree, [connect that folder](../multiple-teams/#connect) and [verify the active team](../multiple-teams/#verify).
 
-Check the full issue URL and board status before giving a story to [dev-issue](../development/#dev-issue). If the assistant proposes creating a new brain, stop and check the address and access with the owner.
+Check the full issue URL and board status before giving a story to [dev-story](../development/#dev-story). If the assistant proposes creating a new brain, stop and check the address and access with the owner.

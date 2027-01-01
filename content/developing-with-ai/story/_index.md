@@ -39,7 +39,7 @@ In June we’d worked out how to set up a Rasputin cluster. I wanted the next se
 
 I wanted the same consistency on an ordinary bug fix. I kept editing the project instructions and correcting what Claude remembered between sessions. Even after we [cleaned up Claude’s memory in August](https://rasputin.geekdojo.com/devlog/011-agent-memory-audit/), instructions for individual jobs [started piling up again](https://rasputin.geekdojo.com/devlog/016-agent-memory-reaudit/).
 
-By September I knew what I wanted from the skill we now call [`dev-issue`](/developing-with-ai/adoption/issue-workflow/). For any single issue, like a bug report, I wanted an agent to read the relevant design decisions and bring me a plan. Once I approved it, I wanted to leave the agent to get on with the job and come back with evidence that the fix worked.
+By September I knew how I wanted an agent to [work on a single issue](/developing-with-ai/adoption/issue-workflow/). For a bug report, I wanted it to read the relevant design decisions and bring me a plan. Once I approved it, I wanted to leave the agent to get on with the job and come back with evidence that the fix worked.
 
 ## Our test tool reported success without trying a single fault
 
@@ -53,7 +53,7 @@ We put our engineering principles in the brain so everyone had the same standard
 
 I wanted someone to challenge the design while it was still cheap to change. An agent that misunderstands a requirement can write a perfectly good test for the wrong behavior.
 
-The first version of `dev-issue` we put together in late September already had [independent review](/developing-with-ai/adoption/independent-review/). The session I talked to coordinated three other agents. A builder proposed a plan. A reviewer challenged it and wrote test cases. Once I approved the plan, the builder wrote the code. A verifier checked out the finished change and ran those cases independently.
+The first version of that skill, which we put together in late September, already had [independent review](/developing-with-ai/adoption/independent-review/). The session I talked to coordinated three other agents. A builder proposed a plan. A reviewer challenged it and wrote test cases. Once I approved the plan, the builder wrote the code. A verifier checked out the finished change and ran those cases independently. Today [`dev-story`](/developing-with-ai/docs/development/#dev-story) and [`dev-bug`](/developing-with-ai/docs/development/#dev-bug) share that approach.
 
 I was surprised at [how quickly the code and tests improved](https://rasputin.geekdojo.com/devlog/017-optimizing-adversarial-ai-development/). That first version cost more and took longer. The builder carried its planning conversation into the build. On one issue I called a halt when we were about to start a sixth round of planning. The previous round hadn’t changed the design. Asking reviewers to explain who would be affected and how made it easier to decide when to stop.
 

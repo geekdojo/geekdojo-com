@@ -24,4 +24,4 @@ Write down what each dispatcher can do if you ship only Save a view. Can you tel
 Both can save personal views and reopen them. Maya can get her usual list back after changing the sort order. Jo still has to rebuild Maya’s settings correctly the first time. Keep the handoff open.
 {{< /reveal >}}
 
-With [`create-epic`](/developing-with-ai/docs/planning/#create-epic), you’d record that Share a view depends on Save a view. The same idea you practiced with stories now applies to whole features.
+With [`dev-epic-create`](/developing-with-ai/docs/planning/#dev-epic-create), you’d record that Share a view depends on Save a view. The same idea you practiced with stories now applies to whole features.

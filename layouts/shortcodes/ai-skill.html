@@ -1,2 +1,3 @@
 {{- $skill := .Get 0 -}}
+{{- if not (isset (partial "skill-map.html" .Page) $skill) }}{{ errorf "Unknown AI OS skill %s" $skill }}{{ end -}}
 <code class="for-claude">/geekdojo-ai-os:{{ $skill }}</code><code class="for-codex">$geekdojo-ai-os:{{ $skill }}</code>
