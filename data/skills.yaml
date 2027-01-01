@@ -95,76 +95,78 @@
       related: [content-plan, content-write]
 - name: Software Development
   icon: M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16
-  workTypes: [Story, Bug, Feature, Epic]
   skills:
     - name: dev-story-create
-      purpose: "Define a testable change."
+      oldAnchor: planning
+      purpose: "Define one change and how to test it."
       href: "planning/#dev-story-create"
       needs: "A user outcome, a product and the intended repositories and branches."
       result: "One reviewable story. After approval, a GitHub issue URL and the status of its board placement and links."
       related: [dev-story, dev-story-close]
     - name: dev-story
-      purpose: "Build and test the change."
+      oldAnchor: development
+      purpose: "Build and test a story."
       href: "development/#dev-story"
       needs: "A filed story and the applications it affects. Use the full issue URL when in doubt."
       result: "A plan and, where permitted, an implementation with review and acceptance test results."
       related: [dev-story-create, dev-story-close]
     - name: dev-story-close
-      purpose: "Verify the acceptance cases."
+      oldAnchor: closeout
+      purpose: "Verify the story’s acceptance cases."
       href: "closing/#dev-story-close"
       needs: "A story reference and a closeout request from the owner."
       result: "A check of the integrated change against each acceptance case, with remaining work and eligible cleanup."
       related: [dev-story-create, dev-story]
     - name: dev-bug-create
-      purpose: "Describe the failure."
+      purpose: "Describe a defect and how to reproduce it."
       href: "planning/#dev-bug-create"
       needs: "The affected product, observed behavior and available reproduction evidence."
       result: "A proposed defect report and regression check, then an issue URL if filed."
       related: [dev-bug, dev-bug-close]
     - name: dev-bug
-      purpose: "Reproduce and fix the bug."
+      purpose: "Reproduce a bug and test the fix."
       href: "development/#dev-bug"
       needs: "A filed bug, the affected version and evidence of the failure."
       result: "A plan and, where permitted, a fix with a regression check or agreed evidence for an intermittent failure."
       related: [dev-bug-create, dev-bug-close]
     - name: dev-bug-close
-      purpose: "Retest the original failure."
+      purpose: "Verify the fix against the original failure."
       href: "closing/#dev-bug-close"
       needs: "A bug reference and a closeout request from the owner."
       result: "A review of the regression evidence on the integrated fix, any retests still owed and eligible cleanup."
       related: [dev-bug-create, dev-bug]
     - name: dev-feature-create
-      purpose: "Map story dependencies."
+      purpose: "Group stories and map dependencies."
       href: "planning/#dev-feature-create"
       needs: "One useful capability and the product it belongs to."
       result: "A feature proposal with child work, blockers and a combined check. Each issue needs approval to file."
       related: [dev-feature, dev-feature-close]
     - name: dev-feature
-      purpose: "Coordinate related issues."
+      purpose: "Coordinate agents across related issues."
       href: "development/#dev-feature"
       needs: "A filed feature with linked stories, dependencies and a combined acceptance check."
       result: "Coordinated issue sessions and a report on how the integrated feature behaves."
       related: [dev-feature-create, dev-feature-close]
     - name: dev-feature-close
-      purpose: "Test the feature as a whole."
+      purpose: "Verify the stories work together."
       href: "closing/#dev-feature-close"
       needs: "A feature reference and an explicit closeout request from the owner."
       result: "One report for the feature and its issues. Cleanup waits for all checks in scope."
       related: [dev-feature-create, dev-feature]
     - name: dev-epic-create
-      purpose: "Break a goal into features."
+      purpose: "Break a customer goal into features."
       href: "planning/#dev-epic-create"
       needs: "A customer goal that needs several features and a way to measure success."
       result: "An epic proposal, an ordered feature breakdown and dependencies to confirm."
       related: [dev-epic, dev-epic-close]
     - name: dev-epic
-      purpose: "Coordinate the features."
+      purpose: "Manage features and shared decisions."
       href: "development/#dev-epic"
       needs: "An approved epic with linked features, child work and dependencies."
       result: "Coordinated feature work, shared decisions and checks against the customer goal."
       related: [dev-epic-create, dev-epic-close]
     - name: dev-epic-close
-      purpose: "Check the customer goal."
+      purpose: "Check the outcome across features."
       href: "closing/#dev-epic-close"
       needs: "An epic reference and an explicit closeout request from the owner."
       result: "One report across all features and stories, including any checks to repeat before cleanup."
