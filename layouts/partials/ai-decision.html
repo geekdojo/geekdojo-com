@@ -1,0 +1,29 @@
+<fieldset class="decision">
+  <legend>What does Jo receive?</legend>
+  <div class="decision-options">
+    <input type="radio" name="share" id="copy" aria-describedby="copy-result" checked>
+    <label for="copy">Independent copy</label>
+    <input type="radio" name="share" id="live" aria-describedby="live-result">
+    <label for="live">Live link</label>
+    <div class="decision-output" role="status" aria-atomic="true">
+      <div id="copy-result">
+        <dl>
+          <dt>Agent’s plan</dt>
+          <dd>Give Jo a new view with Maya’s filters. Let Jo switch to South.</dd>
+          <dt>Independent check</dt>
+          <dd>Reopen both dashboards. Jo sees South and Maya still sees North.</dd>
+        </dl>
+        <p><strong>Fits Jo’s request.</strong> Future changes to Maya’s filters stay with Maya.</p>
+      </div>
+      <div id="live-result">
+        <dl>
+          <dt>Agent’s plan</dt>
+          <dd>Give Jo read-only access to Maya’s view. Keep their filters in sync.</dd>
+          <dt>Independent check</dt>
+          <dd>When Maya changes a filter, Jo sees the update. Jo can’t edit Maya’s view.</dd>
+        </dl>
+        <p><strong>Passes the rule, misses the need.</strong> Jo still can’t track South separately.</p>
+      </div>
+    </div>
+  </div>
+</fieldset>

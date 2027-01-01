@@ -1,0 +1,19 @@
+<fieldset class="order-demo">
+  <legend>Simulated North run</legend>
+  <input id="right-order" type="radio" name="order" checked>
+  <label for="right-order">Original order</label>
+  <input id="wrong-order" type="radio" name="order">
+  <label for="wrong-order">Reverse the lines</label>
+  <div aria-live="polite" aria-atomic="true">
+    {{ range slice (dict "state" "original" "top" "N17" "bottom" "N42" "result" "Pass") (dict "state" "reversed" "top" "N42" "bottom" "N17" "result" "Fail") }}
+    <div class="{{ .state }}">
+      <pre aria-label="Command output"><code>{{ .top }}
+{{ .bottom }}</code></pre>
+      <dl>
+        <div><dt>Two lines</dt><dd>Pass</dd></div>
+        <div><dt>N17 then N42</dt><dd>{{ .result }}</dd></div>
+      </dl>
+    </div>
+    {{ end }}
+  </div>
+</fieldset>

@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="wrap docs-grid" id="top">
+  {{ partial "doc-nav.html" . }}
+  <article class="doc-topic guide-body">
+    <header class="doc-head">
+      <p class="eyebrow"><a href="{{ .Parent.RelPermalink }}">Geekdojo AI OS docs</a></p>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Description }}</p>
+    </header>
+    {{- $headings := slice -}}
+    {{- range .Fragments.Headings }}{{ range .Headings }}
+      {{- if eq .Level 2 }}{{ $headings = $headings | append . }}{{ end }}
+    {{- end }}{{ end -}}
+    {{- if gt (len $headings) 1 }}
+    <nav class="doc-sections" aria-label="On this page">
+      {{- range $headings }}
+        <a href="#{{ .ID }}">{{ .Title | plainify }}</a>
+      {{- end }}
+    </nav>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    <nav class="chapter-turn" aria-label="More documentation">
+      {{- with .Params.followup }}
+        <a href="{{ $.Parent.RelPermalink }}">← Docs home</a>
+        <a href="{{ .href }}">{{ .action }} →</a>
+      {{- else }}
+        <a href="{{ .Parent.RelPermalink }}skills/">← All skills</a>
+        {{- with where .Parent.Sections.ByWeight "Weight" (add .Weight 1) }}
+          {{- range . }}<a href="{{ .RelPermalink }}">Next · {{ .Params.short }} →</a>{{ end }}
+        {{- else }}
+          <a href="/developing-with-ai/adoption/">Explore the tutorial →</a>
+        {{- end }}
+      {{- end }}
+    </nav>
+  </article>
+</div>
+{{ end }}

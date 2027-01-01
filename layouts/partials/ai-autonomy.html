@@ -1,0 +1,57 @@
+<section class="band band-alt autonomy" id="autonomy" aria-labelledby="autonomy-title">
+  <div class="wrap">
+    <p class="eyebrow">Agent autonomy</p>
+    <h2 id="autonomy-title">How much do you want to hand off?</h2>
+    <p class="lede">Jo runs South depot. Maya runs North. Pick a setting to see how the conversation changes.</p>
+    <fieldset>
+      <legend class="visually-hidden">Compare five autonomy settings for one dashboard request</legend>
+      <div class="autonomy-picker">
+        {{ range $i, $preset := hugo.Data.autonomy }}
+          <input type="radio" id="level-{{ $i }}" name="autonomy" value="{{ $preset.name }}" class="visually-hidden" aria-describedby="answer-{{ $i }}"{{ if eq $preset.name "Deliver" }} checked{{ end }}>
+          <label for="level-{{ $i }}">
+            {{ partial "ai-dots.html" (add $i 1) }}
+            <span>{{ $preset.control }}</span>
+            <span aria-hidden="true">→</span>
+          </label>
+        {{ end }}
+        <div class="autonomy-case">
+          <p class="eyebrow">Your request</p>
+          <h3>“Let Jo save her own copy of Maya’s dashboard.”</h3>
+          <div class="autonomy-result" aria-live="polite" aria-atomic="true">
+            {{ range $i, $preset := hugo.Data.autonomy }}
+              <div data-level="{{ $preset.name }}">
+                <p class="eyebrow">Sample opening · {{ $preset.name }}</p>
+                <p id="answer-{{ $i }}" class="agent-answer">“{{ $preset.reply }}”</p>
+                <p class="owner-action">{{ $preset.owner }}</p>
+                <p class="agent-limit">Default per product <strong>{{ $preset.parallel }}</strong></p>
+              </div>
+            {{ end }}
+          </div>
+        </div>
+        <details class="autonomy-plan">
+          <summary>Explore the plan and tests</summary>
+          <div class="plan-sections">
+            <div>
+              <h3>What can start together?</h3>
+              <div class="plan-schedule">
+                {{ range hugo.Data.autonomy }}<p data-level="{{ .name }}">{{ .schedule }}</p>{{ end }}
+              </div>
+              <p>In GitHub, <strong>Share a view</strong> is blocked by <strong>Save a view</strong>. Once saving works, test sharing with both accounts. Jo changes her copy to South. Reopen both views and check that Maya still sees North.</p>
+            </div>
+            <div>
+              <h3>How could a test miss lost work?</h3>
+              <p>Copy the filters and sort order into a view Jo owns. Keep each person’s permissions. Leave live updates out.</p>
+              <p>Jo picks an unused name. Before Jo clicks Save, a second window saves a South view with that name. The first window must ask for a different name.</p>
+              <p>Counting views could still pass after an overwrite. Reopen the saved view and check that it still shows South.</p>
+              <a class="exercise" href="adoption/epic-planning/teams/#check-the-view-jo-would-lose">Give both teams one rule <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </fieldset>
+    <p class="ai-new autonomy-note"><strong>Level 5 isn’t the objective.</strong> Choose what fits your team, your product and the risk. Ask for more or less detail at any level. <a href="docs/autonomy/#autonomy">Set your own limits</a></p>
+  </div>
+</section>
+{{ with resources.Get "developing-with-ai/autonomy.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{ end }}

@@ -1,0 +1,8 @@
+<dl class="preset-list">
+  {{ range $i, $preset := hugo.Data.autonomy }}
+    <div>
+      <dt>{{ partial "ai-dots.html" (add $i 1) }}<span class="preset-limit">{{ $preset.parallel }}</span></dt>
+      <dd>{{ $preset.owner }}</dd>
+    </div>
+  {{ end }}
+</dl>

@@ -1,0 +1,10 @@
+{{- $choice := . -}}
+<fieldset class="lesson-choice">
+  <legend>{{ .Get 0 }}</legend>
+  {{ range $i := slice 1 3 }}
+    <details name="question-{{ $choice.Ordinal }}">
+      <summary>{{ $choice.Get $i }}</summary>
+      <p>{{ $choice.Get (add $i 1) }}</p>
+    </details>
+  {{ end }}
+</fieldset>

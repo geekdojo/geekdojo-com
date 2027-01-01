@@ -1,0 +1,13 @@
+<nav class="ai-paths" aria-label="Choose a tutorial starting point">
+  {{- range slice
+    (dict "title" "Brand new to AI?" "action" "Try your first prompt" "url" "first-prompt/" "role" "first")
+    (dict "title" "Already developing with AI?" "action" "Start here" "url" "#where-are-you-stuck" "role" "developer")
+    (dict "title" "Leading a product?" "action" "Follow the decisions" "url" "#product-decisions" "role" "founder")
+  }}
+    <a href="/developing-with-ai/adoption/{{ .url }}">
+      {{ partial "ai-persona.html" .role }}
+      <strong>{{ .title }}</strong>
+      <span>{{ .action }} <span aria-hidden="true">→</span></span>
+    </a>
+  {{- end }}
+</nav>

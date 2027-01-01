@@ -1,0 +1,8 @@
+{{- $id := printf "lesson-prompt-%d" .Ordinal -}}
+<div class="lesson-prompt">
+  <div><span>{{ .Get 0 | default "Try this prompt" }}</span>
+    <button type="button" data-copy="{{ $id }}" hidden>Copy prompt</button>
+  </div>
+  <p id="{{ $id }}">{{ strings.TrimSpace .Inner }}</p>
+  <span class="copy-result" role="status"></span>
+</div>

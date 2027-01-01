@@ -1,0 +1,50 @@
+<article class="adoption-guide" id="top">
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{{ .Params.kicker }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="lede">{{ .Description }}</p>
+      {{ with .Params.autonomy }}
+        <p class="level-guide">In this example <a href="/developing-with-ai/docs/autonomy/#autonomy">{{ partial "ai-dots.html" . }}</a></p>
+      {{ end }}
+    </div>
+  </header>
+  <div class="wrap guide-grid">
+    {{- $label := "On this page" }}
+    {{- $links := partial "ai-contents.html" . }}
+    <nav class="guide-nav" aria-label="{{ $label }}">
+      <div class="guide-index">
+        <p class="eyebrow">{{ $label }}</p>
+        {{ $links }}
+      </div>
+      <details class="guide-jump">
+        <summary>{{ $label }}</summary>
+        {{ $links }}
+      </details>
+      {{ if eq .Parent.RelPermalink "/developing-with-ai/articles/" }}
+        <a class="exercise" href="{{ .Parent.RelPermalink }}">All field notes <span aria-hidden="true">→</span></a>
+      {{ else }}
+        <a class="exercise" href="/developing-with-ai/adoption/">Explore the tutorial <span aria-hidden="true">→</span></a>
+      {{ end }}
+    </nav>
+    <div class="guide-body">
+      <div class="prose">{{ .Content }}</div>
+      {{ with .Params.sponsorNote }}
+        <aside class="ai-support" aria-label="Support Geekdojo">
+          <p>{{ . }}</p>
+          {{ partial "ai-sponsor.html" "Sponsor Geekdojo on GitHub" }}
+        </aside>
+      {{ end }}
+      <nav class="chapter-turn" aria-label="Continue reading">
+        <a href="#top">Back to top ↑</a>
+        {{ if eq .RelPermalink "/developing-with-ai/story/" }}
+          <a href="/developing-with-ai/adoption/">Find your starting point →</a>
+        {{ else if eq .RelPermalink "/developing-with-ai/first-product/" }}
+          <a href="/developing-with-ai/adoption/independent-review/">Challenge the tests →</a>
+        {{ else }}
+          <a href="/developing-with-ai/adoption/">Explore the tutorial →</a>
+        {{ end }}
+      </nav>
+    </div>
+  </div>
+</article>

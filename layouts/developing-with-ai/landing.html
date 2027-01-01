@@ -1,0 +1,126 @@
+{{ define "main" }}
+{{- if ne .Path "/developing-with-ai" }}
+  {{- errorf "%s: the landing layout is reserved for /developing-with-ai/. Omit layout for a regular article." .Path }}
+{{- end }}
+<section class="hero ai-hero" aria-labelledby="ai-title">
+  <div class="wrap ai-pair">
+    <div>
+      <p class="eyebrow">For Claude Code and Codex</p>
+      <h1 id="ai-title">Geekdojo <span class="accent">AI OS</span></h1>
+      <p class="ai-promise">Spend more of your time deciding what’s worth building.</p>
+      <p class="lede">Give your coding agents a shared brain and a process for building software. Coordinate work across all the repositories behind your product. You decide when to step in.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="start/">Get started <span aria-hidden="true">→</span></a>
+        <a class="template-link" href="#autonomy">See how it works <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="ai-new hero-links">
+        <a href="https://github.com/geekdojo/geekdojo-ai-os-template" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+        <span>New to AI? <a href="adoption/first-prompt/">Try your first prompt</a></span>
+      </p>
+    </div>
+    {{ with resources.Get "developing-with-ai/workflow.svg" | fingerprint }}
+    <img class="workflow" src="{{ .RelPermalink }}" width="620" height="490" alt="One agent builds the change. Automated tests and an independent reviewer check the same code.">
+    {{ end }}
+  </div>
+</section>
+
+<section class="band band-alt ai-story" aria-labelledby="story-title">
+  <div class="wrap ai-pair">
+    <h2 id="story-title">
+      <span class="eyebrow">You start by asking</span>
+      <span>“How are you going to build this?”</span>
+      <span class="eyebrow">Eventually, you’re asking</span>
+      <span>“Which customer problem should we solve next?”</span>
+    </h2>
+    {{- $film := partial "ai-founder.html" (dict) }}
+    <div{{ if not $film }} class="prose"{{ end }}>
+      <p class="eyebrow">Six months at Geekdojo · 2026</p>
+      {{ with $film }}
+      {{ . }}
+      {{ else }}
+      <p>In May, I was checking the first lines of code Claude wrote for Rasputin, the system I’m building to run a cluster of computers at home. In October, I opened and named 18 sessions by hand for one feature.</p>
+      <p>By December, the agents were my Scrum team. I was deciding which customer problems to tackle across two products. That’s when I spotted a plan that could pass every test and still leave people unable to share their settings.</p>
+      {{ end }}
+      <a class="exercise" href="story/">Read how my job changed <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="demo-title">
+  <div class="wrap ai-pair">
+    <div class="prose">
+      <p class="eyebrow">Try a product decision</p>
+      <h2 id="demo-title">“How do I know I can trust what you’re building?”</h2>
+      <p>Try this example from Dispatch, a fictional delivery dashboard. Maya tracks late deliveries at North depot. Jo wants to use Maya’s filters at South.</p>
+      <p>A new session finds one rule in the brain. Jo’s edits must never change Maya’s view. Both plans pass that test. Which one lets Jo run her own depot?</p>
+      <a class="exercise" href="adoption/project-context/">Teach a new session the rule <span aria-hidden="true">→</span></a>
+    </div>
+    {{ partial "ai-decision.html" . }}
+  </div>
+</section>
+
+{{ partial "ai-autonomy.html" . }}
+
+<section class="band ai-template" id="template" aria-labelledby="template-title">
+  <div class="wrap">
+    <h2 id="template-title">Inside Geekdojo AI OS</h2>
+    <p class="lede">Claude Code and Codex can already run several agents. What happens when you close every session? Geekdojo AI OS keeps your decisions and your development process together in one private or internal GitHub repository. Each application keeps its own code, tests and releases.</p>
+    <div class="ai-pair ai-halves">
+      <div class="prose">
+        <p class="eyebrow">The brain</p>
+        <h3>What does a new session need to know?</h3>
+        <p>From your AI OS folder, each new session reads the same engineering principles and a map of your programs, products and repositories. Each product brief explains who it serves. As you make decisions, agents link them to the products and programs they affect. Add <a href="docs/branding/">brand guidelines</a> so agents know which words and artwork to use.</p>
+        <p>Ask a new session why Jo needs a copy. It can trace the answer to a decision the team made weeks ago. Use <a href="docs/brain/#view-the-brain"><code>os-view</code></a> to read it in Markdown or a searchable local website.</p>
+        <a class="exercise" href="docs/brain/#brain">Explore the brain <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="prose">
+        <p class="eyebrow">The process</p>
+        <h3>What can the agents do next?</h3>
+        <p>The plugin’s skills turn a customer request into a GitHub story, a plan and a reviewed change. GitHub workflows check the brain. Each application defines its own tests and continuous integration checks.</p>
+        <p>Open a new session and ask what’s holding up sharing. Your agents can find the blocker on the product’s GitHub Project, even when the work spans several repositories. In Claude Code you can see the board beside the conversation.</p>
+        <a class="exercise" href="docs/skills/">Explore all {{ partial "skill-count.html" . }} skills <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <aside class="ai-example" aria-labelledby="rasputin-example">
+      <div>
+        <p class="eyebrow">How we build Rasputin</p>
+        <h3 id="rasputin-example"><span>One product.</span> <span>Nine repositories.</span> <span>One backlog.</span></h3>
+      </div>
+      <div>
+        <p>Rasputin’s <a href="https://github.com/geekdojo/rasputin-control-plane">control plane</a>, <a href="https://github.com/geekdojo/rasputin-os">node OS</a> and <a href="https://github.com/geekdojo/rasputin-openwrt-firewall">firewall</a> each have their own code and tests. When a feature touches all three, we can follow it on one GitHub Project and check that the pieces work together.</p>
+        <a class="exercise" href="docs/workflow/#where-work-lives">See where the work lives <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+    <div class="ai-os-start">
+      <div>
+        <p><code>os-setup</code> prepares both halves and connects your first GitHub Project. <code>welcome</code> brings in each engineer who joins. You choose when to <a href="docs/updates/#updates">update your team’s copy</a>.</p>
+        <p>Working with two clients or divisions? <a href="docs/multiple-teams/">Open both projects on one computer</a>. Each session follows its own team’s decisions and review rules.</p>
+        <p class="ai-new">Open source · Apache-2.0 · Git · GitHub CLI · Python 3.10+ · Codex or Claude Code</p>
+      </div>
+      <a class="btn btn-primary" href="first-product/">Build your first product <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" aria-labelledby="learn-title">
+  <div class="wrap">
+    <div class="article-heading">
+      <h2 id="learn-title">Start where you are</h2>
+      <a href="adoption/">All units <span aria-hidden="true">→</span></a>
+    </div>
+    {{ partial "ai-paths.html" . }}
+    <p class="ai-new">Two customers need you in person on the same day. Your agents can work on both projects. <a href="articles/priorities/#friday">Which customer gets Friday?</a></p>
+  </div>
+</section>
+
+<section class="band" id="articles" aria-labelledby="articles-title">
+  <div class="wrap">
+    <div class="article-heading">
+      <h2 id="articles-title">Field notes</h2>
+      <a href="articles/">All field notes <span aria-hidden="true">→</span></a>
+    </div>
+    {{ partial "ai-posts.html" . }}
+    <div class="prose ai-related">{{ .Content }} <a href="index.xml">Subscribe to the RSS feed</a></div>
+  </div>
+</section>
+{{ end }}

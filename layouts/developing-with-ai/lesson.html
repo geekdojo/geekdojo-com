@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $unit := cond (eq .Parent.Layout "guide") . .Parent -}}
+{{- $guide := $unit.Parent -}}
+{{- $all := partial "course-pages.html" $guide -}}
+{{- $siblings := slice $unit | append $unit.Sections.ByWeight -}}
+{{- $index := 0 -}}
+{{- range $i, $page := $all }}{{ if eq $page $ }}{{ $index = $i }}{{ end }}{{ end -}}
+{{- $n := cond (eq . $unit) 1 .Weight -}}
+{{- $links := partial "adoption-stages.html" (dict "pages" $siblings "unit" $unit "page" .) -}}
+<article class="adoption-guide course-lesson" id="top">
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="{{ $guide.RelPermalink }}">Tutorial</a> / Unit {{ $unit.Weight }} · {{ $unit.Params.unit }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="lede">{{ .Description }}</p>
+    </div>
+  </header>
+  <div class="wrap guide-grid">
+    <nav class="guide-nav" aria-label="Unit {{ $unit.Weight }} lessons">
+      <div class="guide-index">
+        <p class="eyebrow">Lesson {{ $n }} of {{ len $siblings }}</p>
+        {{ $links }}
+      </div>
+      <details class="guide-jump">
+        <summary>Lesson {{ $unit.Weight }}.{{ $n }} · In this unit</summary>
+        {{ $links }}
+      </details>
+      <a class="exercise" href="{{ $guide.RelPermalink }}#where-are-you-stuck">All units <span aria-hidden="true">→</span></a>
+    </nav>
+    <div class="guide-body">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      <div class="takeaway">
+        <p class="eyebrow">{{ if eq $n (len $siblings) }}Unit {{ $unit.Weight }} checkpoint{{ else }}Take this with you{{ end }}</p>
+        <p>{{ .Params.takeaway | markdownify }}</p>
+        <p>{{ .Params.bridge | markdownify }}</p>
+      </div>
+      <nav class="chapter-turn" aria-label="Continue learning">
+        {{ if gt $index 0 }}
+          {{ with index $all (sub $index 1) }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Params.short }}</a>{{ end }}
+        {{ else }}<a href="{{ $guide.RelPermalink }}">← All units</a>{{ end }}
+        {{ if lt (add $index 1) (len $all) }}
+          {{ with index $all (add $index 1) }}<a rel="next" href="{{ .RelPermalink }}">{{ if eq $n (len $siblings) }}Unit {{ .Weight }}{{ else }}Next{{ end }} · {{ .Params.short }} →</a>{{ end }}
+        {{ else }}<a href="{{ $guide.RelPermalink }}#where-are-you-stuck">Review all units →</a>{{ end }}
+      </nav>
+    </div>
+  </div>
+</article>
+{{ if .HasShortcode "prompt" }}
+  {{ with resources.Get "developing-with-ai/copy.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+{{ end }}
+{{ end }}

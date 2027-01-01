@@ -1,0 +1,41 @@
+{{- $id := site.Params.founderVideoID -}}
+{{- $preview := and hugo.IsServer site.Params.founderPreview -}}
+{{- if or $id $preview -}}
+  {{- $title := "How I Manage AI Agents Without Losing My Mind" -}}
+  {{- $watch := printf "https://youtu.be/%s" $id -}}
+  {{- $embed := printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&playsinline=1" $id -}}
+  {{- if $preview -}}
+    {{- $watch = $preview -}}
+    {{- $embed = printf "%s?autoplay=1" $watch -}}
+  {{- else if not (findRE "^[a-zA-Z0-9_-]{11}$" $id) -}}
+    {{- errorf "Set founderVideoID to a YouTube video ID, or leave it empty" -}}
+  {{- end -}}
+  {{- if .start -}}
+    {{- $seconds := int .start -}}
+    {{- $time := printf "%d:%02d" (div $seconds 60) (mod $seconds 60) -}}
+    <a class="film-chapter" href="{{ $watch }}?{{ if $preview }}start{{ else }}t{{ end }}={{ $seconds }}"
+       target="_blank" rel="noopener noreferrer" aria-label="Watch {{ .chapter }} at {{ $time }}{{ if not $preview }} on YouTube{{ end }} (opens in a new tab)">
+      <span aria-hidden="true">▶</span> Watch {{ .chapter }} <span>({{ $time }}) ↗</span>
+    </a>
+  {{- else -}}
+    <figure class="founder-film" id="founder-film">
+      {{- with resources.Get "developing-with-ai/founder.webp" }}
+      {{- $poster := . | fingerprint }}
+      <a class="film-cover" href="{{ $watch }}" data-film-src="{{ $embed }}" aria-label="Play {{ $title }} (9:34)">
+        <img src="{{ $poster.RelPermalink }}" alt="" width="1280" height="720" loading="lazy">
+        <span class="film-play" aria-hidden="true"><svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor"><path d="M1 0 15 8 1 16Z"/></svg>9:34</span>
+      </a>
+      {{- else }}
+        {{- errorf "The founder film needs its approved poster at assets/developing-with-ai/founder.webp" -}}
+      {{- end }}
+      <figcaption>
+        {{- if $preview }}{{ $title }}{{ else -}}
+          <a class="film-watch" href="{{ $watch }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $title }} on YouTube (opens in a new tab)">{{ $title }}</a>
+        {{- end -}}
+      </figcaption>
+    </figure>
+    {{- with resources.Get "developing-with-ai/film.js" | minify | fingerprint }}
+    <script defer src="{{ .RelPermalink }}"></script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

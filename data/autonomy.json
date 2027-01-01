@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Assist",
+    "parallel": "0 story agents",
+    "control": "Every change",
+    "owner": "You decide what to change and write the code.",
+    "reply": "I’d copy Maya’s filters into a new view for Jo. A live link would keep following Maya. Try changing Jo’s depot to South, then reopen both views. Does Maya still see North?",
+    "schedule": "You decide which change to make first. I’d start with saving a view so you can test the copy."
+  },
+  {
+    "name": "Implement",
+    "parallel": "1 story agent",
+    "control": "Plan and code",
+    "owner": "You approve the plan, review the code before commit, authorize the push and pull request, and merge it.",
+    "reply": "I’ll save the filters under Jo’s account and check the name again on Save. I’ll try the same name in a second window to make sure Jo can’t lose a view. May I make the change and show you the diff before I commit?",
+    "schedule": "Start with saving a view. The date filter waits for the one story slot to open up."
+  },
+  {
+    "name": "Deliver",
+    "parallel": "2 story agents",
+    "control": "Plan and pull request",
+    "owner": "You approve the plan, review the pull request and merge it.",
+    "reply": "Jo can save South while Maya keeps North. I’ll reopen both views and check that a second window can’t overwrite Jo’s work. Approve this plan? I’ll bring you the reviewed change to merge.",
+    "schedule": "Two agents can start together. One builds saving a view and the other fixes an unrelated date filter."
+  },
+  {
+    "name": "Delegate",
+    "parallel": "4 story agents",
+    "control": "Plan and exceptions",
+    "owner": "You approve the story plan and decide exceptions. Agents can merge eligible changes after review and checks.",
+    "reply": "Jo gets a copy she can change independently. Later edits by Maya won’t follow. If the name is taken, I recommend asking Jo for another name so she keeps both views. Approve that behavior?",
+    "schedule": "Saving a view and fixing the date filter can start together. The two spare slots can’t make sharing start any sooner."
+  },
+  {
+    "name": "Direct",
+    "parallel": "Automatic",
+    "control": "Features and epics",
+    "owner": "You approve a feature or epic. Agents coordinate the stories it covers. Standalone stories and scope changes come back to you.",
+    "reply": "Jo needs her own settings for tomorrow’s shift. Live updates would help supervisors following the same queue. I recommend we build independent copies first. Should we prioritize Jo’s shift and leave live updates for later?",
+    "schedule": "With both starts approved and enough capacity, agents can save a view and fix the date filter in parallel. Sharing still has to wait."
+  }
+]

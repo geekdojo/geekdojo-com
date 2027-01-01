@@ -36,3 +36,7 @@ jobs:
         # Catches missing rel=canonical, a dropped SWA trailing-slash config, or
         # a page that lost the crawl links to rasputin.geekdojo.com.
         run: python3 scripts/check-canonical-and-rasputin-links.py
+      - name: Test the link checker and setup copy buttons
+        run: |
+          python3 scripts/test-links.py
+          node --test scripts/copy.test.cjs

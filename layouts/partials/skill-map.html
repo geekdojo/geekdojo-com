@@ -1,0 +1,15 @@
+{{- $skills := dict -}}
+{{- range hugo.Data.skills -}}
+  {{- range .skills -}}
+    {{- if isset $skills .name }}{{ errorf "Duplicate AI OS skill %s" .name }}{{ end -}}
+    {{- $skills = merge $skills (dict .name .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $expected := hugo.Data.ai_os_inventory.skills -}}
+{{- range $expected -}}
+  {{- if not (isset $skills .) }}{{ errorf "Missing AI OS skill %s" . }}{{ end -}}
+{{- end -}}
+{{- range $name, $entry := $skills -}}
+  {{- if not (in $expected $name) }}{{ errorf "Unknown AI OS skill %s" $name }}{{ end -}}
+{{- end -}}
+{{- return $skills -}}

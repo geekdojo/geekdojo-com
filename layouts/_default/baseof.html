@@ -3,22 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }} — geekdojo</title>
+<title>{{ .Params.browserTitle | default .Title }} — geekdojo</title>
 <meta name="description" content="{{ .Description | default .Site.Params.description }}">
-<meta property="og:title" content="{{ .Title }} — geekdojo">
+<meta property="og:title" content="{{ .Params.browserTitle | default .Title }} — geekdojo">
 <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02" }}">{{ end }}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{- $icon := "/favicon.svg" }}
+{{- if eq .Section "developing-with-ai" }}
+  {{- $icon = "/images/products/geekdojo-ai-os.svg?v=4fbd9df82e0a" }}
+{{- end }}
+<link rel="icon" href="{{ $icon }}" type="image/svg+xml">
 <link rel="me" href="https://hachyderm.io/@hoodoo5x5">
 <link rel="alternate" type="application/rss+xml" title="Developing with AI — geekdojo" href="https://geekdojo.com/developing-with-ai/index.xml">
-<link rel="stylesheet" href="/styles.css?v=852a99c712fa">
+<link rel="stylesheet" href="/styles.css?v=65d5f0b4f520">
+{{- if eq .Section "developing-with-ai" }}
+{{- with resources.Get "developing-with-ai/section.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
+{{- if in (slice "guide" "lesson") .Layout }}
+{{- with resources.Get "developing-with-ai/course.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
+{{- end }}
+{{- if in (slice "doc-home" "doc-skills" "doc-topic") .Layout }}
+{{- with resources.Get "developing-with-ai/docs.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
+{{- end }}
+{{- end }}
 <script data-goatcounter="https://geekdojo.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+{{ if eq .Section "developing-with-ai" }}<a class="ai-skip" href="#main">Skip to content</a>{{ end }}
 <header class="site-head">
   <nav class="wrap">
     <a class="brand" href="/">
@@ -33,12 +53,13 @@
     </div>
   </nav>
 </header>
-<main>
+{{ if eq .Section "developing-with-ai" }}{{ partial "ai-nav.html" . }}{{ end }}
+<main id="main">
 {{ block "main" . }}{{ end }}
 </main>
 <footer class="site-foot">
   <div class="wrap foot-fine">
-    <p class="muted">© 2026 geekdojo. Site content
+    <p class="muted">© 2026 Geekdojo LLC. Site content
     <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA-4.0</a>;
     software licensing and availability are described on each product site.</p>
   </div>

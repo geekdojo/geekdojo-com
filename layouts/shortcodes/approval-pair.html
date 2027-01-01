@@ -1,0 +1,6 @@
+<dl class="approval-pair">
+  {{ range slice 3 4 }}
+    {{ $preset := index hugo.Data.autonomy (sub . 1) }}
+    <div><dt>{{ partial "ai-dots.html" . }}</dt><dd>{{ $preset.owner }}</dd></div>
+  {{ end }}
+</dl>

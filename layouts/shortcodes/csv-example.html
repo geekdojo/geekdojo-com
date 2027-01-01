@@ -1,0 +1,44 @@
+{{- /* Three fixed examples checked with Python's csv.reader. Keep the leading space in " East". */ -}}
+{{- $group := "csv-lab" -}}
+{{- $headers := slice "Date" "Merchant" "Amount" "Extra field" -}}
+{{- $expected := slice "2026-12-01" "Market, East" "12.50" -}}
+{{- $rows := slice
+  (dict "key" "raw" "label" "Original" "merchant" "Market, East"
+    "fields" (slice "2026-12-01" "Market" " East" "12.50")
+    "why" "4 fields. The comma splits the name and shifts the amount one column to the right.")
+  (dict "key" "drop" "label" "Drop comma" "merchant" "\"Market East\""
+    "fields" (slice "2026-12-01" "Market East" "12.50")
+    "why" "3 fields, wrong name. Counting columns alone would let this fix through.")
+  (dict "key" "quote" "label" "Quote name" "merchant" "\"Market, East\""
+    "fields" (slice "2026-12-01" "Market, East" "12.50")
+    "why" "3 fields, correct name. The reader keeps the comma inside the quotes.")
+-}}
+<fieldset class="csv-lab">
+  <legend>Which fix keeps the name <strong>Market, East</strong> intact?</legend>
+  <div class="csv-options">
+    {{ range $i, $row := $rows }}
+      <input type="radio" name="{{ $group }}" id="{{ $group }}-{{ .key }}" value="{{ .key }}"
+             aria-describedby="{{ $group }}-{{ .key }}-result"{{ if eq $i 0 }} checked{{ end }}>
+      <label for="{{ $group }}-{{ .key }}">{{ .label }}</label>
+    {{ end }}
+    <div class="csv-output" role="status" aria-atomic="true">
+      {{ range $rows }}
+        <div class="csv-case csv-{{ .key }}">
+          <code>2026-12-01,<mark>{{ .merchant }}</mark>,12.50</code>
+          <dl>
+            {{ range $i, $field := .fields }}
+              <div><dt>{{ index $headers $i }}</dt><dd>'{{ $field }}'</dd></div>
+            {{ end }}
+          </dl>
+          <div id="{{ $group }}-{{ .key }}-result">
+            <div class="csv-tests">
+              <span>Three fields&nbsp; {{ if eq (len .fields) 3 }}<b>Pass</b>{{ else }}<b class="csv-fail">Fail</b>{{ end }}</span>
+              <span>Exact values&nbsp; {{ if eq (jsonify .fields) (jsonify $expected) }}<b>Pass</b>{{ else }}<b class="csv-fail">Fail</b>{{ end }}</span>
+            </div>
+            <p>{{ .why }}</p>
+          </div>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</fieldset>

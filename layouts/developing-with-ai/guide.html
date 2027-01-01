@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- if ne (len .Sections) (len .Params.problems) }}
+  {{ errorf "%s needs one entry question per tutorial unit" .Path }}
+{{ end }}
+{{- $pages := partial "course-pages.html" . -}}
+<header class="hero ai-guide">
+  <div class="wrap">
+    <p class="eyebrow">Geekdojo AI OS tutorial <span><i aria-hidden="true">· </i>{{ len .Sections }} units · {{ len $pages }} lessons</span></p>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+    {{ partial "ai-paths.html" . }}
+  </div>
+</header>
+<section class="band syllabus" aria-labelledby="where-are-you-stuck">
+  <div class="wrap">
+    <h2 id="where-are-you-stuck">Where are you stuck?</h2>
+    <p class="lede">Pick the first question you recognize. Each lesson teaches one idea. Try the short exercise, then check your answer. Everything you need is on the page.</p>
+    <ol class="course-units" role="list">
+      {{- range $i, $unit := .Sections.ByWeight }}
+        {{- $lessons := slice $unit | append $unit.Sections.ByWeight }}
+        <li id="unit-{{ .Weight }}">
+          <div class="unit-heading">
+            <p class="eyebrow">Unit {{ printf "%02d" .Weight }}</p>
+            <div>
+              <h3><a href="{{ .RelPermalink }}">{{ .Params.unit }} <span aria-hidden="true">→</span></a></h3>
+              <p>{{ index $.Params.problems $i }}</p>
+            </div>
+          </div>
+          <details>
+            <summary>{{ len $lessons }} lessons<span class="visually-hidden"> in {{ .Params.unit }}</span></summary>
+            <p>{{ .Params.outcome }}</p>
+            {{ partial "adoption-stages.html" (dict "pages" $lessons "unit" $unit "page" $) }}
+          </details>
+        </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+<section class="band band-alt" aria-labelledby="product-decisions">
+  <div class="wrap ai-pair">
+    <div>
+      <p class="eyebrow">For product leads</p>
+      <h2 id="product-decisions">What does Jo mean by “a copy”?</h2>
+      <p class="lede">Jo wants to use Maya’s filter and sort order at South. If Maya changes hers tomorrow, should Jo’s change too?</p>
+    </div>
+    <div class="prose">
+      <p>Practice asking a customer what they need. Then give two teams one clear goal and decide how you’ll know they met it.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="epic-planning/">Try Unit 6 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

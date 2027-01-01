@@ -1,0 +1,23 @@
+{{ define "main" }}
+<header class="hero ai-guide">
+  <div class="wrap">
+    <p class="eyebrow">Developing with AI</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+  </div>
+</header>
+<section class="band band-alt" aria-labelledby="archive">
+  <div class="wrap">
+    <div class="article-heading">
+      <h2 id="archive">From the archive</h2>
+      <a href="{{ .Parent.RelPermalink }}index.xml">RSS feed</a>
+    </div>
+    {{ partial "ai-posts.html" .Parent }}
+  </div>
+</section>
+<div class="band">
+  <div class="wrap">
+    <div class="prose ai-topics">{{ .Content }}</div>
+  </div>
+</div>
+{{ end }}

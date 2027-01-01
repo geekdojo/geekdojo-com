@@ -1,0 +1,14 @@
+{{- $root := "/developing-with-ai/" }}
+{{- $links := slice (slice "" "AI OS") (slice "story/" "Our story") (slice "adoption/" "Tutorial") (slice "docs/" "Docs") (slice "start/" "Get started") }}
+<nav class="ai-nav" aria-label="Geekdojo AI OS">
+  <div class="wrap">
+    {{- range $links }}
+      {{- if eq (index . 0) "start/" }}{{ partial "ai-sponsor.html" "Sponsor" }}{{ end }}
+      {{- $path := printf "%s%s" $root (index . 0) }}
+      <a href="{{ $path }}"{{ if eq $.RelPermalink $path }} aria-current="page"{{ else if and (ne $path $root) (or (hasPrefix $.RelPermalink $path) (and (eq (index . 0) "adoption/") (eq $.RelPermalink "/developing-with-ai/first-product/"))) }} aria-current="location"{{ end }}>
+        {{- if eq $path $root }}<img src="/images/products/geekdojo-ai-os.svg?v=4fbd9df82e0a" width="28" height="28" alt="">{{ end -}}
+        {{ index . 1 }}
+      </a>
+    {{- end }}
+  </div>
+</nav>

@@ -8,7 +8,11 @@
       {{ .Content }}
     </div>
     <div class="cta-row">
+      {{ if eq .Section "developing-with-ai" }}
+      <a class="btn btn-ghost" href="/developing-with-ai/articles/">← All field notes</a>
+      {{ else }}
       <a class="btn btn-ghost" href="{{ .Parent.RelPermalink }}">← All deep dives</a>
+      {{ end }}
       <a class="btn btn-ghost" href="{{ .Parent.RelPermalink }}index.xml">RSS</a>
     </div>
   </div>

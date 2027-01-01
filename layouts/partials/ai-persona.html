@@ -1,0 +1,6 @@
+{{- /* Each role appears once per page. Its SVG owns the mask ID and the link supplies the label. */ -}}
+{{- with resources.Get (printf "developing-with-ai/personas/role-%s-solid-dark.svg" .) -}}
+  {{- .Content | safeHTML -}}
+{{- else -}}
+  {{- errorf "Missing AI OS persona for role %q" . -}}
+{{- end -}}

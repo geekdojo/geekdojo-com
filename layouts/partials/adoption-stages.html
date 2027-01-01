@@ -1,0 +1,7 @@
+<ol class="stage-list">
+{{- range $i, $item := .pages }}
+  <li><a href="{{ .RelPermalink }}"{{ if eq . $.page }} aria-current="page"{{ end }}>
+    <span class="stage-number">{{ $.unit.Weight }}.{{ add $i 1 }}</span>{{ .Params.short }}
+  </a></li>
+{{- end }}
+</ol>

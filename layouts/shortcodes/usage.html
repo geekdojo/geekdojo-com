@@ -1,0 +1,19 @@
+{{- $skills := partial "skill-map.html" .Page -}}
+{{- $name := .Get 0 -}}
+{{- $skill := index $skills $name -}}
+{{- $root := .Page.Parent.RelPermalink -}}
+{{- if not $skill }}{{ errorf "No Usage data for %s" $name }}{{ end -}}
+<details class="skill-usage" id="usage-{{ $name }}">
+  <summary>Usage <code>{{ $name }}</code></summary>
+  <dl>
+    <dt>Before you begin</dt><dd>{{ $skill.needs }}</dd>
+    <dt>Claude Code</dt><dd><code>/geekdojo-ai-os:{{ $name }}</code></dd>
+    <dt>Codex</dt><dd><code>$geekdojo-ai-os:{{ $name }}</code></dd>
+    <dt>Result</dt><dd>{{ $skill.result }}</dd>
+    <dt>Related skills</dt><dd>
+      {{- range $i, $key := $skill.related -}}
+        {{- if $i }} · {{ end }}<a href="{{ $root }}{{ (index $skills $key).href }}"><code>{{ $key }}</code></a>
+      {{- end -}}
+    </dd>
+  </dl>
+</details>
