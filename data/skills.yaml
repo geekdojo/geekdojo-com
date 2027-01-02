@@ -105,7 +105,7 @@
       related: [dev-story, dev-story-close]
     - name: dev-story
       oldAnchor: development
-      purpose: "Build and test a story."
+      purpose: "Build and test a story (formerly called dev-issue)."
       href: "development/#dev-story"
       needs: "A filed story and the applications it affects. Use the full issue URL when in doubt."
       result: "A plan and, where permitted, an implementation with review and acceptance test results."
